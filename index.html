@@ -1,0 +1,1920 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ون بيس - One Piece | جميع الحلقات</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Cairo -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            cairo: ['Cairo', 'sans-serif'],
+          },
+          colors: {
+            ocean: {
+              950: '#040a14',
+              900: '#081426',
+              800: '#0e2240',
+              700: '#163461',
+            },
+            pirate: {
+              gold: '#f5c518',
+              red: '#e63946',
+              amber: '#ff9f1c',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: #040a14;
+      color: #f1f5f9;
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(22, 52, 97, 0.35) 0%, transparent 45%),
+        radial-gradient(circle at 85% 30%, rgba(230, 57, 70, 0.12) 0%, transparent 40%),
+        radial-gradient(circle at 50% 90%, rgba(245, 197, 24, 0.08) 0%, transparent 45%);
+      background-attachment: fixed;
+    }
+
+    /* شريط التمرير المخصص */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #081426;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #1e3a6d;
+      border-radius: 9999px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: #f5c518;
+    }
+
+    .episode-card {
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+    }
+
+    .episode-card:hover {
+      transform: translateY(-2px);
+    }
+
+    /* إخفاء شريط التمرير الأفقي للتبويبات مع بقاء السحب متاحاً */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* شريط السحب أسفل تبويبات الحلقات */
+    #range-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 32px;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    #range-slider::-webkit-slider-runnable-track {
+      height: 8px;
+      border-radius: 9999px;
+      background: #163461;
+    }
+
+    #range-slider::-moz-range-track {
+      height: 8px;
+      border-radius: 9999px;
+      background: #163461;
+    }
+
+    #range-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 56px;
+      height: 22px;
+      margin-top: -7px;
+      border: 0;
+      border-radius: 9999px;
+      background: #f5c518;
+    }
+
+    #range-slider::-moz-range-thumb {
+      width: 56px;
+      height: 22px;
+      border: 0;
+      border-radius: 9999px;
+      background: #f5c518;
+    }
+
+    button,
+    a {
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    #player-section,
+    #episodes-section {
+      scroll-margin-top: 4rem;
+    }
+
+    /* تحسينات الهاتف: إيقاف التأثيرات الثقيلة */
+    @media (max-width: 640px) {
+      body {
+        background-attachment: scroll;
+      }
+
+      header {
+        -webkit-backdrop-filter: none !important;
+        backdrop-filter: none !important;
+        background-color: #040a14 !important;
+      }
+
+      .blur-3xl,
+      .blur-lg {
+        display: none;
+      }
+
+      #episode-search {
+        font-size: 16px;
+      }
+
+      /* يمنع تكبير الشاشة التلقائي في iOS */
+    }
+
+    @media (hover: none) {
+      .episode-card:hover {
+        transform: none;
+      }
+
+      .episode-card:active {
+        transform: scale(0.96);
+      }
+    }
+  </style>
+</head>
+
+<body class="min-h-screen flex flex-col selection:bg-pirate-gold selection:text-ocean-950">
+
+  <!-- ===================================================================== -->
+  <!-- 1) إعدادات روابط الحلقات (في الكود فقط - لا تظهر كحقول في الصفحة)      -->
+  <!-- ===================================================================== -->
+  <script>
+    // إجمالي عدد الحلقات في الصفحة (يمكنك تعديله في أي وقت إذا نزلت حلقات جديدة)
+    const TOTAL_EPISODES = 1180;
+
+    // أضف روابط التضمين (Embed Links) لكل حلقة هنا داخل الكود
+    // ملاحظة: استخدم رابط التضمين الخاص بالمشغل (iframe src)، مثل:
+    // 1: "https://example.com/embed/one-piece-1",
+    const episodeLinks = {
+      1: "https://megamax.me/e/FbqAiHnJ7eFAa",
+      2: "https://megamax.me/e/pfjxVJejOVZDh",
+      3: "https://megamax.me/e/77ZEGmy5WDq3N",
+      4: "https://megamax.me/e/peWSN9BZqFEaB",
+      5: "https://megamax.me/e/g7ulrOqWkvpXG",
+      6: "https://megamax.me/e/lfxbo4yTw4uJ5",
+      7: "https://megamax.me/e/mHhvkQk0i2dkl",
+      8: "https://megamax.me/e/mD2RTR5GOhQB2",
+      9: "https://megamax.me/e/dhhCF66zZArAu",
+      10: "https://megamax.me/e/OGAQcRVCR1Gu0",
+      11: "https://megamax.me/e/qeb5eo55Z6ngO",
+      12: "https://megamax.me/e/qdgfetuwqzxCg",
+      13: "https://megamax.me/e/duM9GAd0WuPYy",
+      14: "https://megamax.me/e/wgVmBGKRsw7nd",
+      15: "https://megamax.me/e/dGewhgscV1Shb",
+      16: "https://megamax.me/e/Ac0EMB7ZXMb6t",
+      17: "https://megamax.me/e/P5GUsLfFaUNJ1",
+      18: "https://megamax.me/e/FpaCCulxOQ67v",
+      19: "https://megamax.me/e/gFJ9pNs8G2MMi",
+      20: "https://megamax.me/e/GcEDhPMDCKUtE",
+      21: "https://megamax.me/e/NXdmwr6tU0DB6",
+      22: "https://megamax.me/e/I8k7BOvPmwYkt",
+      23: "https://megamax.me/e/TiHiCheMt6XFf",
+      24: "https://megamax.me/e/OftGqZiDSh345",
+      25: "https://megamax.me/e/ghaWPUnoAMDM7",
+      26: "https://megamax.me/e/DpauY4c1b4nGL",
+      27: "https://megamax.me/e/9UBitW4y8FTx7",
+      28: "https://megamax.me/e/YhT5u9qJWIaR4",
+      29: "https://megamax.me/e/1UGJZLj16JdP8",
+      30: "https://megamax.me/e/JmkScdQCYyj8P",
+      31: "https://megamax.me/e/8ZawNQ0m48HR2",
+      32: "https://megamax.me/e/OFdm9Qdzj4UEs",
+      33: "https://megamax.me/e/Jv19v5puXV4xY",
+      34: "https://megamax.me/e/DH4Si9tWaNvyq",
+      35: "https://megamax.me/e/oqLCCMGsUzqxL",
+      36: "https://megamax.me/e/vcUSqDxonOn6t",
+      37: "https://megamax.me/e/5Dx2QiHiclB7u",
+      38: "https://megamax.me/e/yUuikAuqIhZjR",
+      39: "https://megamax.me/e/E531naAisgFt3",
+      40: "https://megamax.me/e/3CS2HdGbFF3ih",
+      41: "https://megamax.me/e/hPGXEW3StDybm",
+      42: "https://megamax.me/e/11CUw9V9Qx8CH",
+      43: "https://megamax.me/e/HmrxIFHAwmbjy",
+      44: "https://megamax.me/e/oUuDDTOhJCkQV",
+      45: "https://megamax.me/e/r1KTjlFiEvCnz",
+      46: "https://megamax.me/e/lhhG9L17jjEbB",
+      47: "https://megamax.me/e/rxPSyQGgcZzxg",
+      48: "https://megamax.me/e/mXhU4BacKtswl",
+      49: "https://megamax.me/e/e3quSm6IgLuJw",
+      50: "https://megamax.me/e/C30WdByHCfZT0",
+      51: "https://megamax.me/e/HOgKKnvkgRaHc",
+      52: "https://megamax.me/e/zNpMX7XZK5sTN",
+      53: "https://megamax.me/e/PMSTEWYxcf5gr",
+      54: "https://megamax.me/e/g620RM7SUCy8t",
+      55: "https://megamax.me/e/Bs5pan0LEYkvT",
+      56: "https://megamax.me/e/6CutU1Z5QairF",
+      57: "https://megamax.me/e/ZHU0SLm8aaX9y",
+      58: "https://megamax.me/e/gIjOg0OL8fFSz",
+      59: "https://megamax.me/e/1Wylxnn6hF3ty",
+      60: "https://megamax.me/e/I5kAwpwgECNAh",
+      61: "https://megamax.me/e/LV8843vvjR8Pg",
+      62: "https://megamax.me/e/MLROTspxV4WRr",
+      63: "https://megamax.me/e/IAn108SgSPqRa",
+      64: "https://megamax.me/e/8n5Sc5FILfB8y",
+      65: "https://megamax.me/e/sNtemwNltS2mo",
+      66: "https://megamax.me/e/WtKNisrF8ctu5",
+      67: "https://megamax.me/e/wVOu2wlswn8pC",
+      68: "https://megamax.me/e/mhdHZXgl7WotB",
+      69: "https://megamax.me/e/eIV4fWLw1ezUe",
+      70: "https://megamax.me/e/mEaJeFJXxexor",
+      71: "https://megamax.me/e/gG8A2KNJWWcZ7",
+      72: "https://megamax.me/e/CrHYUx6GXSMtu",
+      73: "https://megamax.me/e/5Oj5tWMv0UR5h",
+      74: "https://megamax.me/e/LsE0vFAEDOPab",
+      75: "https://megamax.me/e/IhIHxUEJ1RRvA",
+      76: "https://megamax.me/e/xbi2wTifipx0T",
+      77: "https://megamax.me/e/ZHqKeckoiP8sx",
+      78: "https://megamax.me/e/vzKtYwnBZm1D9",
+      79: "https://megamax.me/e/pAlNC4O7ju1KX",
+      80: "https://megamax.me/e/WPx64qf3GBMoh",
+      81: "https://megamax.me/e/PQTdcTa4fa5Eq",
+      82: "https://megamax.me/e/dyn2qKJBZAtGw",
+      83: "https://megamax.me/e/gCNdkhlyJWQKd",
+      84: "https://megamax.me/e/gpCegsEaOJOus",
+      85: "https://megamax.me/e/ndpkVyO9abXQv",
+      86: "https://megamax.me/e/Z4hR762AqT0yz",
+      87: "https://megamax.me/e/2nubVgiqB9vda",
+      88: "https://megamax.me/e/q70GRYkQHm66I",
+      89: "https://megamax.me/e/0HppIBmb8muM0",
+      90: "https://megamax.me/e/LUsqqMgsaBXwS",
+      91: "https://megamax.me/e/CPzvpPPZmV2YJ",
+      92: "https://megamax.me/e/Sf6jsnuZoetM8",
+      93: "https://megamax.me/e/n4M9mewu6T4z2",
+      94: "https://megamax.me/e/h8REMa7LMIFzn",
+      95: "https://megamax.me/e/JOKuh0bGfHns5",
+      96: "https://megamax.me/e/cjwo483l0K9oh",
+      97: "https://megamax.me/e/TEdTN07l1QtIz",
+      98: "https://megamax.me/e/Y7iVHg3AXe3EI",
+      99: "https://megamax.me/e/qi9BhTtqik6H4",
+      100: "https://megamax.me/e/z90Tfwo9jKIbh",
+      101: "https://megamax.me/e/cbVHI5YypLBVZ",
+      102: "https://megamax.me/e/YuHFDItqCa1wb",
+      103: "https://megamax.me/e/fHkFpdP1Duzqp",
+      104: "https://megamax.me/e/zhoWJf1FL5iIN",
+      105: "https://megamax.me/e/46Bl29K3rS4hC",
+      106: "https://megamax.me/e/nWflXsNMjnSrU",
+      107: "https://megamax.me/e/Ov6Qex2YgPMvx",
+      108: "https://megamax.me/e/RwkXINUqfpEHk",
+      109: "https://megamax.me/e/T46AFBV44dVgY",
+      110: "https://megamax.me/e/0LTP784dGyVZK",
+      111: "https://megamax.me/e/Z7L6iiPdQxosg",
+      112: "https://megamax.me/e/DxFChuj7e8xIO",
+      113: "https://megamax.me/e/lXnsLXA6krs9L",
+      114: "https://megamax.me/e/bux262Ql6cY1H",
+      115: "https://megamax.me/e/ozJt1Nx3TzNYv",
+      116: "https://megamax.me/e/HiSCqhjvZtc3k",
+      117: "https://megamax.me/e/4IDsX7QTHnfKL",
+      118: "https://megamax.me/e/IHGcHbQLkJUUk",
+      119: "https://megamax.me/e/ATnD4l2RU6QgO",
+      120: "https://megamax.me/e/Jo83Sj8ttDw4N",
+      121: "https://megamax.me/e/pn10xlt17mZKt",
+      122: "https://megamax.me/e/b6Jg9QYSe6PO9",
+      123: "https://megamax.me/e/W4mXWTjrcoNpQ",
+      124: "https://megamax.me/e/SMVNQEFB85kp5",
+      125: "https://megamax.me/e/kgqeirGDwNvF3",
+      126: "https://megamax.me/e/7RxdvkG7C88hN",
+      127: "https://megamax.me/e/IX2EtvGEtAppn",
+      128: "https://megamax.me/e/puNCr2jwtcc58",
+      129: "https://megamax.me/e/d8z66NPxkqdor",
+      130: "https://megamax.me/e/tgAR2hNsW0SGn",
+      131: "https://megamax.me/e/dzZ1fWJaAbB3s",
+      132: "https://megamax.me/e/GyRUUPmw1PCXd",
+      133: "https://megamax.me/e/EVTWit9l7wlJd",
+      134: "https://megamax.me/e/pckkZEQAXyvB9",
+      135: "https://megamax.me/e/syljNzsLWXdDY",
+      136: "https://megamax.me/e/D9LObXoWD02XI",
+      137: "https://megamax.me/e/4mgSOAlPwsrGE",
+      138: "https://megamax.me/e/owLe8Px1zkzJd",
+      139: "https://megamax.me/e/33yExnR6oi2jb",
+      140: "https://megamax.me/e/PBEPGNToarNaT",
+      141: "https://megamax.me/e/G95qZoTU1KKhC",
+      142: "https://megamax.me/e/iBjGQ4Mmwaa0c",
+      143: "https://megamax.me/e/Q2AUOlo3IMIHD",
+      144: "https://megamax.me/e/L7qELv0dTX23o",
+      145: "https://megamax.me/e/oobvpyomCdrLZ",
+      146: "https://megamax.me/e/lDKD1aNi2at8P",
+      147: "https://megamax.me/e/ASB7ggi6BNF05",
+      148: "https://megamax.me/e/aAvbentcgpOS6",
+      149: "https://megamax.me/e/nW8LMygd3Pvcf",
+      150: "https://megamax.me/e/b1GJBrLjigtKs",
+      151: "https://megamax.me/e/xSM8Z24z7V8SC",
+      152: "https://megamax.me/e/pRvo3L16axZur",
+      153: "https://megamax.me/e/jEo2m4KIP3pmw",
+      154: "https://megamax.me/e/Y37tUoqxyzzCe",
+      155: "https://megamax.me/e/1oEmlPu0kglMr",
+      156: "https://megamax.me/e/weK2m9hCV3Wuw",
+      157: "https://megamax.me/e/kkl6l3kSgHyWU",
+      158: "https://megamax.me/e/xbzqh5xGVrGsI",
+      159: "https://megamax.me/e/vlauB2k0BXT7W",
+      160: "https://megamax.me/e/s6IN8UAjUNLfT",
+      161: "https://megamax.me/e/ULyzD13vleCCk",
+      162: "https://megamax.me/e/EzTfjk9hJBO2D",
+      163: "https://megamax.me/e/R5D7U0n0ZxJdu",
+      164: "https://megamax.me/e/tc4YnbJKPPubr",
+      165: "https://megamax.me/e/GKw2bdnfSIyuR",
+      166: "https://megamax.me/e/3xNmztXyGFUPV",
+      167: "https://megamax.me/e/iLVb1Ry3XIJ0d",
+      168: "https://megamax.me/e/w1G63QLljbezF",
+      169: "https://megamax.me/e/uw0Xq2kgrts0Z",
+      170: "https://megamax.me/e/E5IY8r7Ch7zPB",
+      171: "https://megamax.me/e/bdlX1cNiEfhdR",
+      172: "https://megamax.me/e/8UqTkqhjaBchP",
+      173: "https://megamax.me/e/iEZo4tyuZtIW3",
+      174: "https://megamax.me/e/SIKIglom6hEh4",
+      175: "https://megamax.me/e/YkvEJY6Q9EXcw",
+      176: "https://megamax.me/e/uSxM8KsxIEqN5",
+      177: "https://megamax.me/e/GH4kVrJXNLSIb",
+      178: "https://megamax.me/e/s29K4Fsu1BjCE",
+      179: "https://megamax.me/e/aTuQoZqLpo46z",
+      180: "https://megamax.me/e/dqWOeOQYtKhJi",
+      181: "https://megamax.me/e/OIs0JBiSe6Krp",
+      182: "https://megamax.me/e/rswhsidBCpft2",
+      183: "https://megamax.me/e/JlJX5GyqUnz1a",
+      184: "https://megamax.me/e/VNAiQhhz8xjhR",
+      185: "https://megamax.me/e/XKitncdP34Uac",
+      186: "https://megamax.me/e/5JSL4ALUs4waj",
+      187: "https://megamax.me/e/QJIbHTqzJ92dZ",
+      188: "https://megamax.me/e/VI9WjPtfERYTz",
+      189: "https://megamax.me/e/JsoAqA1kO8BjQ",
+      190: "https://megamax.me/e/2ZTI6ThQPsTIG",
+      191: "https://megamax.me/e/VEwRTbWD65j6M",
+      192: "https://megamax.me/e/eh2eD3yZNNyLJ",
+      193: "https://megamax.me/e/pxrmVbU22ykDw",
+      194: "https://megamax.me/e/VS7gJA1U1suVq",
+      195: "https://megamax.me/e/igP1uLALljuEx",
+      196: "https://megamax.me/e/g1USebOSlR3Go",
+      197: "https://megamax.me/e/eNO3jaExApT2b",
+      198: "https://megamax.me/e/9o4JWNyryICVF",
+      199: "https://megamax.me/e/vF3KdKJQRSvwr",
+      200: "https://megamax.me/e/tgpklPc4LUVsc",
+      201: "https://megamax.me/e/qV6njNvkUup93",
+      202: "https://megamax.me/e/rEniVf2kCbSSm",
+      203: "https://megamax.me/e/mR4Xb6XJq9W2J",
+      204: "https://megamax.me/e/7ux4UYPp4Jubm",
+      205: "https://megamax.me/e/71VVE65c4ufa9",
+      206: "https://megamax.me/e/aLv7t9daPBr3s",
+      207: "https://megamax.me/e/gutKBPFuoE2Ef",
+      208: "https://megamax.me/e/zKhm7HycIptek",
+      209: "https://megamax.me/e/Z7bdnTGBQoES0",
+      210: "https://megamax.me/e/LHFoC9EULuNC8",
+      211: "https://megamax.me/e/6YiKBnz3kqRW2",
+      212: "https://megamax.me/e/oYTajAw22hMcg",
+      213: "https://megamax.me/e/k8rvQisWLB7HA",
+      214: "https://megamax.me/e/sCQTvS5oyPM6S",
+      215: "https://megamax.me/e/wDHN4w0LKWL2f",
+      216: "https://megamax.me/e/GIyVB6IArDVqF",
+      217: "https://megamax.me/e/oLKN1jOGdapZN",
+      218: "https://megamax.me/e/FW7OCeCdoSodv",
+      219: "https://megamax.me/e/Vci92Vkk9jOxe",
+      220: "https://megamax.me/e/D3D8QqmnWl6j1",
+      221: "https://megamax.me/e/jqikHAN85MWd8",
+      222: "https://megamax.me/e/80ba1Ir0ppouj",
+      223: "https://megamax.me/e/VWtMO42rmdRTs",
+      224: "https://megamax.me/e/17UkYEOu9ZWWA",
+      225: "https://megamax.me/e/T7EGuzl9PQZNV",
+      226: "https://megamax.me/e/rVDzTD1K2uPeC",
+      227: "https://megamax.me/e/gOoM9AV8esrJo",
+      228: "https://megamax.me/e/x3Cwb3O2tVZzS",
+      229: "https://megamax.me/e/RHzdtPMDhgS48",
+      230: "https://megamax.me/e/qZdPdgrAWWvbO",
+      231: "https://megamax.me/e/FZ0Svl3aRtoJ6",
+      232: "https://megamax.me/e/h8uXGxVBKBkv6",
+      233: "https://megamax.me/e/KCul3oYAZGL8x",
+      234: "https://megamax.me/e/zbwCwUilQSwim",
+      235: "https://megamax.me/e/xcspow3Z8OCw0",
+      236: "https://megamax.me/e/0MTUjnSB42AgB",
+      237: "https://megamax.me/e/UX4FvSu43CcT3",
+      238: "https://megamax.me/e/DmT4I0qr8DLh8",
+      239: "https://megamax.me/e/MgSJe0kygQEMG",
+      240: "https://megamax.me/e/hlsduIcIHU1Jr",
+      241: "https://megamax.me/e/FSPj9hmAisg41",
+      242: "https://megamax.me/e/Hyd1g2Pr5HcPJ",
+      243: "https://megamax.me/e/L20re9dzTyW2U",
+      244: "https://megamax.me/e/VpxZSDPsG4Us4",
+      245: "https://megamax.me/e/Kibogy6chCZQF",
+      246: "https://megamax.me/e/5KGHPQIGD9TIX",
+      247: "https://megamax.me/e/1HkfqvIWTmlYo",
+      248: "https://megamax.me/e/8qzeeMJJFkmGd",
+      249: "https://megamax.me/e/vE4kULKGTuAbi",
+      250: "https://megamax.me/e/GSwMdR3tg8ANG",
+      251: "https://megamax.me/e/O73hBNJZAnTKL",
+      252: "https://megamax.me/e/20spDhD2XmHYm",
+      253: "https://megamax.me/e/vpgO3aq4OH7eU",
+      254: "https://megamax.me/e/c0eWc8WHizk3S",
+      255: "https://megamax.me/e/l21B6En8SMCJ4",
+      256: "https://megamax.me/e/HVnFR0JGkTCvg",
+      257: "https://megamax.me/e/5TsExDaY0U1sP",
+      258: "https://megamax.me/e/YTTTKo2Cv6S75",
+      259: "https://megamax.me/e/DDGbIcyfUL88M",
+      260: "https://megamax.me/e/BysQL5Wy5MDun",
+      261: "https://megamax.me/e/AtZrp0YT4cQ1g",
+      262: "https://megamax.me/e/0GDlLjtpaTdDD",
+      263: "https://megamax.me/e/66enDuwI42Ogf",
+      264: "https://megamax.me/e/Ryeo0dNtswq66",
+      265: "https://megamax.me/e/fNDLbYYDzbxhu",
+      266: "https://megamax.me/e/oUUFCo7sF5F90",
+      267: "https://megamax.me/e/UQWrnDMUQEc3O",
+      268: "https://megamax.me/e/oaWl2zBn1eWKt",
+      269: "https://megamax.me/e/z9Rmgmh0wgiNW",
+      270: "https://megamax.me/e/gQVTOPY11oF3W",
+      271: "https://megamax.me/e/4QJLBBTbQTIKM",
+      272: "https://megamax.me/e/86YlifOvdPGRt",
+      273: "https://megamax.me/e/xKgboRm30FbNV",
+      274: "https://megamax.me/e/S04BwXWZhvs8O",
+      275: "https://megamax.me/e/jKv75yqSkINZQ",
+      276: "https://megamax.me/e/aqiJuS99zhpKZ",
+      277: "https://megamax.me/e/iPpulCrpuU14c",
+      278: "https://megamax.me/e/VIz1B6TjvmQAP",
+      279: "https://megamax.me/e/bV4fj3Ms3OFoQ",
+      280: "https://megamax.me/e/4l6qQOnuMfjRw",
+      281: "https://megamax.me/e/Pk517Pqi7PHex",
+      282: "https://megamax.me/e/6oaIo7dnewUZZ",
+      283: "https://megamax.me/e/WVuTWPR6OlTBx",
+      284: "https://megamax.me/e/3gLawqm50yDlU",
+      285: "https://megamax.me/e/XJJNFCDGI28m7",
+      286: "https://megamax.me/e/r2EZbWLyEIPNo",
+      287: "https://megamax.me/e/3gVskENQ7rzLn",
+      288: "https://megamax.me/e/6rUWiOYBJXHQe",
+      289: "https://megamax.me/e/s0DHTrB5wjsVe",
+      290: "https://megamax.me/e/8pZ8b9U5nHogg",
+      291: "https://megamax.me/e/fvLyJhKkpOjQc",
+      292: "https://megamax.me/e/KrcHZ1gV06bUj",
+      293: "https://megamax.me/e/Ob7pP6P7EU2K9",
+      294: "https://megamax.me/e/k3Fut1WALkP1n",
+      295: "https://megamax.me/e/mlgXox97wsJCY",
+      296: "https://megamax.me/e/r2iUkdakeMJXw",
+      297: "https://megamax.me/e/MJrcANFnyrjSS",
+      298: "https://megamax.me/e/VW3hpLPzRcE0g",
+      299: "https://megamax.me/e/ujI8v2N0Xt7PF",
+      300: "https://megamax.me/e/WllkxwpWqIraF",
+      301: "https://megamax.me/e/pvsvdm8Fv8Ngc",
+      302: "https://megamax.me/e/9O6eCNOJqthGu",
+      303: "https://megamax.me/e/fiFgZ1EWRS6oR",
+      304: "https://megamax.me/e/Dk8JPu7CHQMV5",
+      305: "https://megamax.me/e/VgIU3jL7Frjgp",
+      306: "https://megamax.me/e/Ri3CZtcwmP8Cb",
+      307: "https://megamax.me/e/v19TdJPxfkHNu",
+      308: "https://megamax.me/e/Ac13AN1YRiqFR",
+      309: "https://megamax.me/e/JEWHxXdGdj7UY",
+      310: "https://megamax.me/e/yRoxIEzkyYx7r",
+      311: "https://megamax.me/e/W3G5Qp7DKIgQo",
+      312: "https://megamax.me/e/utr0MgdSbFYG7",
+      313: "https://megamax.me/e/F6Idt4JDzzF8E",
+      314: "https://megamax.me/e/rf6qMdoYJ9a7K",
+      315: "https://megamax.me/e/KLspdlLa1vI5x",
+      316: "https://megamax.me/e/q2ALmQSsfp3Nw",
+      317: "https://megamax.me/e/oERfViNelB7jC",
+      318: "https://megamax.me/e/DjP2jEQGImyO3",
+      319: "https://megamax.me/e/S9xnHJP73ejeF",
+      320: "https://megamax.me/e/bXUrSQgZQm6LF",
+      321: "https://megamax.me/e/qvtWBg8xBlpeT",
+      322: "https://megamax.me/e/SktY4Go3asDc1",
+      323: "https://megamax.me/e/cEG5YbnHL2CBu",
+      324: "https://megamax.me/e/K5bs5wpcS4IKZ",
+      325: "https://megamax.me/e/moXxxoZwkRqQl",
+      326: "https://megamax.me/e/3PKqrq7WRqzhB",
+      327: "https://megamax.me/e/8DhIQ5Ln8xdpN",
+      328: "https://megamax.me/e/JF9CZRYnhBL0v",
+      329: "https://megamax.me/e/d3JOiEaG104DW",
+      330: "https://megamax.me/e/kLNI8n9cG3LR9",
+      331: "https://megamax.me/e/5TkAO9fzVxIEY",
+      332: "https://megamax.me/e/v2G8so2iBbUCd",
+      333: "https://megamax.me/e/kvn3AZV9hIMkD",
+      334: "https://megamax.me/e/JQrEAy6OoOAGI",
+      335: "https://megamax.me/e/kttQyVL1RvKft",
+      336: "https://megamax.me/e/3YL7DbALRFif0",
+      337: "https://megamax.me/e/oAb0wvNmBAYUa",
+      338: "https://megamax.me/e/QdV4G0TVQGLEQ",
+      339: "https://megamax.me/e/pgZGtqC3o9ZuW",
+      340: "https://megamax.me/e/yy1SeSZZVnJNX",
+      341: "https://megamax.me/e/zScFGiU14cCXh",
+      342: "https://megamax.me/e/tmCTqVtP3uR7u",
+      343: "https://megamax.me/e/i1wlRPcC4zOI6",
+      344: "https://megamax.me/e/jvuMAFNqHgQJj",
+      345: "https://megamax.me/e/Rc4V8sk7QUfXL",
+      346: "https://megamax.me/e/ss0YM9ScVD5AR",
+      347: "https://megamax.me/e/sE0BD5UjveoQ1",
+      348: "https://megamax.me/e/vbkR5XswnItsq",
+      349: "https://megamax.me/e/SpAkOKfu536sJ",
+      350: "https://megamax.me/e/TkmeFXlhw52ah",
+      351: "https://megamax.me/e/w5Ho1nkPPSAmV",
+      352: "https://megamax.me/e/Ey8LRunQlGwBv",
+      353: "https://megamax.me/e/Cz9K4TtI3gmdy",
+      354: "https://megamax.me/e/uo44aHRSa482P",
+      355: "https://megamax.me/e/nwdmr8E6Pb3UJ",
+      356: "https://megamax.me/e/aTzOuMesGKQp2",
+      357: "https://megamax.me/e/MaZ4u2UdioPZc",
+      358: "https://megamax.me/e/gu1CL274x2VlQ",
+      359: "https://megamax.me/e/FpLzlu8p288bf",
+      360: "https://megamax.me/e/CuTEqEvJnHMO1",
+      361: "https://megamax.me/e/6Lv6cW9eyMDqE",
+      362: "https://megamax.me/e/I1q6hbxGkMPJV",
+      363: "https://megamax.me/e/eypEtiKmzAEgf",
+      364: "https://megamax.me/e/mX6EVfj049BDZ",
+      365: "https://megamax.me/e/iGnCnv2JUjZbV",
+      366: "https://megamax.me/e/Ma3N0j5zqC8JB",
+      367: "https://megamax.me/e/EhRbdYihMU0Ul",
+      368: "https://megamax.me/e/NUCvKAoRztW43",
+      369: "https://megamax.me/e/sHLBuAE1tDP4U",
+      370: "https://megamax.me/e/aj1F5v5LmSe0n",
+      371: "https://megamax.me/e/RqwTmRUYt4CL4",
+      372: "https://megamax.me/e/wVcGyAc9WVqht",
+      373: "https://megamax.me/e/lhpjiCzd5AX6V",
+      374: "https://megamax.me/e/T0uRlBNloKt0b",
+      375: "https://megamax.me/e/pcP7mFw6KpOJH",
+      376: "https://megamax.me/e/sqro1OtGp3K5q",
+      377: "https://megamax.me/e/6SK3rIR9uNcDO",
+      378: "https://megamax.me/e/84wyDKfglYieY",
+      379: "https://megamax.me/e/hEvTfnp4zEYdU",
+      380: "https://megamax.me/e/Q13BmGn6UewOp",
+      381: "https://megamax.me/e/FdvJdA4CrEEPV",
+      382: "https://megamax.me/e/OwfhIFbn7H1WD",
+      383: "https://megamax.me/e/YjNmiL9InsfP6",
+      384: "https://megamax.me/e/x3bUItrAysD8h",
+      385: "https://megamax.me/e/Py3SNDKblRNAh",
+      386: "https://megamax.me/e/Ewn0sLtgFdgn4",
+      387: "https://megamax.me/e/AKn2T2c6HqP3M",
+      388: "https://megamax.me/e/yOsmYlYyeOckH",
+      389: "https://megamax.me/e/4hRV2qTqubo0E",
+      390: "https://megamax.me/e/SYro6psqJejqu",
+      391: "https://megamax.me/e/vf4mbtSNnmacn",
+      392: "https://megamax.me/e/Pr6A3uiVUGY5w",
+      393: "https://megamax.me/e/jMwUBcNtWyOtW",
+      394: "https://megamax.me/e/o7xVtoAwGMnsx",
+      395: "https://megamax.me/e/OJ3d9jsuaKquu",
+      396: "https://megamax.me/e/6CUSGxDTgfWPu",
+      397: "https://megamax.me/e/8a0giK5H7VLDJ",
+      398: "https://megamax.me/e/dVasxFBxfeGAU",
+      399: "https://megamax.me/e/i93s58M5H0U1I",
+      400: "https://megamax.me/e/rogaJ33ly8lxx",
+      401: "https://megamax.me/e/o2veWct1NUBRR",
+      402: "https://megamax.me/e/U7MxOe9gfM2um",
+      403: "https://megamax.me/e/F0rpxDeAnsVv3",
+      404: "https://megamax.me/e/ChPozVgoR0SoO",
+      405: "https://megamax.me/e/oOwuFIPUuqI40",
+      406: "https://megamax.me/e/OsrhYONl9d1dB",
+      407: "https://megamax.me/e/L9rAnJ3ISE5kT",
+      408: "https://megamax.me/e/OyfLCo5DKSwEP",
+      409: "https://megamax.me/e/Ktq7mlMdc6o2J",
+      410: "https://megamax.me/e/iuNxdktfAKQbF",
+      411: "https://megamax.me/e/QEBexwz4XAP61",
+      412: "https://megamax.me/e/ob211QVsKXoj0",
+      413: "https://megamax.me/e/82x1gaFHSnJgS",
+      414: "https://megamax.me/e/s0x1JjhfOzIqz",
+      415: "https://megamax.me/e/yY5dAde8E7fLb",
+      416: "https://megamax.me/e/xpRbD49KVHRYs",
+      417: "https://megamax.me/e/OWRACbZUZcYcr",
+      418: "https://megamax.me/e/Cw8YTj5DATfao",
+      419: "https://megamax.me/e/TTpRDvdphvs7S",
+      420: "https://megamax.me/e/so2D7iXW5GcOs",
+      421: "https://megamax.me/e/IOgJ2o0Y1f99D",
+      422: "https://megamax.me/e/paaEYxlvlts6G",
+      423: "https://megamax.me/e/lmRKQOTgonKkX",
+      424: "https://megamax.me/e/rjV9BWqZwo0vt",
+      425: "https://megamax.me/e/339S0S9ftCyRO",
+      426: "https://megamax.me/e/7n1OQ6uJVl5LY",
+      427: "https://megamax.me/e/emkShQES5pDx0",
+      428: "https://megamax.me/e/IC6qtH6cMPNHS",
+      429: "https://megamax.me/e/mhSHUeQMSdzc8",
+      430: "https://megamax.me/e/gKtS3WtoOu0KN",
+      431: "https://megamax.me/e/V2i8JbN9a655t",
+      432: "https://megamax.me/e/OuuqNQiRPpdnr",
+      433: "https://megamax.me/e/sxYRqWSjLRVH0",
+      434: "https://megamax.me/e/0uD6DRspCTnV4",
+      435: "https://megamax.me/e/Uf2BbzkUJ6FcL",
+      436: "https://megamax.me/e/OHaChJbKNn7wQ",
+      437: "https://megamax.me/e/qBQY4pAJ4xnpc",
+      438: "https://megamax.me/e/kTrkcHU1jKzGr",
+      439: "https://megamax.me/e/nhLOlK0UhinQN",
+      440: "https://megamax.me/e/RI7mzUX0IzwSO",
+      441: "https://megamax.me/e/IAcVihQjs7ynO",
+      442: "https://megamax.me/e/eyRxR40XRdb4g",
+      443: "https://megamax.me/e/Qsgk7jtX3Qd3A",
+      444: "https://megamax.me/e/qKIbkDe4ogIQB",
+      445: "https://megamax.me/e/dvQAKjIDSA3tc",
+      446: "https://megamax.me/e/3qOtJLig3fdg2",
+      447: "https://megamax.me/e/HLQKvYSkBZLLN",
+      448: "https://megamax.me/e/mIbHlAOkFGneI",
+      449: "https://megamax.me/e/8FRSmvP9mJRse",
+      450: "https://megamax.me/e/2AI0sS2f7EMp4",
+      451: "https://megamax.me/e/2qbwxs3YQCONv",
+      452: "https://megamax.me/e/JSJSENsz9ZL0Y",
+      453: "https://megamax.me/e/rnLw2GHqd7V2G",
+      454: "https://megamax.me/e/pCz32zJkBoIhl",
+      455: "https://megamax.me/e/d9OvHrGxDsxIU",
+      456: "https://megamax.me/e/iD8fW0YTN1LrU",
+      457: "https://megamax.me/e/ap94bhYaOdAH6",
+      458: "https://megamax.me/e/VwPRBGSlK9BLD",
+      459: "https://megamax.me/e/YIpA9AfeOcDgC",
+      460: "https://megamax.me/e/7fBmVwLw8t9fn",
+      461: "https://megamax.me/e/nPYmp7ZX1C79s",
+      462: "https://megamax.me/e/ir3Zybn72NvBB",
+      463: "https://megamax.me/e/UqbRbujxl5cjH",
+      464: "https://megamax.me/e/Tl44s3NsSFqX6",
+      465: "https://megamax.me/e/35Nh7SN8WeKZQ",
+      466: "https://megamax.me/e/J4lcr2bf1WffC",
+      467: "https://megamax.me/e/6l6I3r2NiF8BP",
+      468: "https://megamax.me/e/kcc7pgfmwbSXo",
+      469: "https://megamax.me/e/wyyGeYr4tP4QB",
+      470: "https://megamax.me/e/yXisa5gskvXfe",
+      471: "https://megamax.me/e/yUnWVCMRefseO",
+      472: "https://megamax.me/e/8e8bk24aTf933",
+      473: "https://megamax.me/e/L3r4O9RZ5R0Rs",
+      474: "https://megamax.me/e/SnQBZInoM2utL",
+      475: "https://megamax.me/e/HduA3fpK02oG2",
+      476: "https://megamax.me/e/MXIRAYxPX0hpc",
+      477: "https://megamax.me/e/BgQGSgDu4UQR7",
+      478: "https://megamax.me/e/pJ5FxuKUnaa4A",
+      479: "https://megamax.me/e/bSBttSnBucV9O",
+      480: "https://megamax.me/e/vAu4dBwDktppT",
+      481: "https://megamax.me/e/ESlMOnPFFWVHy",
+      482: "https://megamax.me/e/cAFPxo0wAiAbr",
+      483: "https://megamax.me/e/zZyMfAz8sTdMh",
+      484: "https://megamax.me/e/y0hlP967EJByj",
+      485: "https://megamax.me/e/rQIVi5lYGMVv0",
+      486: "https://megamax.me/e/U0w57SJG7kzSK",
+      487: "https://megamax.me/e/Bz5foE5UviktP",
+      488: "https://megamax.me/e/2OrWviOhEYWPK",
+      489: "https://megamax.me/e/D6TETmLeOzOZf",
+      490: "https://megamax.me/e/EOs6xAuylzAT0",
+      491: "https://megamax.me/e/YTkS8oCsjwvKE",
+      492: "https://megamax.me/e/WkyRA4q6GROw2",
+      493: "https://megamax.me/e/COPTTbqMANBS1",
+      494: "https://megamax.me/e/v6GQVAf8F5b6J",
+      495: "https://megamax.me/e/8C6r7wOZuITTn",
+      496: "https://megamax.me/e/VMuilkUjLKRCd",
+      497: "https://megamax.me/e/drGmc2cKqvfM0",
+      498: "https://megamax.me/e/ybe6pxjelTbtT",
+      499: "https://megamax.me/e/onGETYNkFbPdt",
+      500: "https://megamax.me/e/w1paPBL61jSZK",
+      501: "https://megamax.me/e/42282c68L2V74",
+      502: "https://megamax.me/e/7lGl7ZNfvTJnn",
+      503: "https://megamax.me/e/XIPxW6lV5vU7t",
+      504: "https://megamax.me/e/bgZcgcnHDB8vv",
+      505: "https://megamax.me/e/uF8XNXgOtWHfx",
+      506: "https://megamax.me/e/sLK1Zf8WQUqFG",
+      507: "https://megamax.me/e/raI8Y4ZKgom3R",
+      508: "https://megamax.me/e/vSnYTbU8SVipw",
+      509: "https://megamax.me/e/UWSoJDZdfqmLH",
+      510: "https://megamax.me/e/77mGRVT9yNS1o",
+      511: "https://megamax.me/e/1XQpbytFv4lor",
+      512: "https://megamax.me/e/p6dxvpsj4jpt6",
+      513: "https://megamax.me/e/BF9Y0OWLi0Mc3",
+      514: "https://megamax.me/e/5y2XsfflfbOqv",
+      515: "https://megamax.me/e/BkdBqh2BTRRGn",
+      516: "https://megamax.me/e/wnBuqgC8ZYmdb",
+      517: "https://megamax.me/e/KzjQ5SWS5kNNU",
+      518: "https://megamax.me/e/kGMNAxezV48DR",
+      519: "https://megamax.me/e/jFdytrPX5TCc6",
+      520: "https://megamax.me/e/CtIdrXW6Y3uw4",
+      521: "https://megamax.me/e/wn94QoQuFhnGk",
+      522: "https://megamax.me/e/ESUGJ6iVfYGVt",
+      523: "https://megamax.me/e/1VmmRDkjuxcJ0",
+      524: "https://megamax.me/e/QJTgYfST2F3TV",
+      525: "https://megamax.me/e/vDDZxvxjRqZHR",
+      526: "https://megamax.me/e/hUqUSZgAT9Rud",
+      527: "https://megamax.me/e/PYFcPwxaFdAO5",
+      528: "https://megamax.me/e/Mo6KA2i27X2tg",
+      529: "https://megamax.me/e/Kf7Pw5mHGu0tb",
+      530: "https://megamax.me/e/HdpLVyvqKdnhZ",
+      531: "https://megamax.me/e/AsBG1yRhbNj32",
+      532: "https://megamax.me/e/6WLijNvTUrRzL",
+      533: "https://megamax.me/e/CqxaYaCVXKfgE",
+      534: "https://megamax.me/e/x4lpZnGJmJkgA",
+      535: "https://megamax.me/e/EhdNSILDfY5Jr",
+      536: "https://megamax.me/e/JQfzhEsHY1Gpi",
+      537: "https://megamax.me/e/M6CvG2U73Gsog",
+      538: "https://megamax.me/e/lITBJBmkhsCIY",
+      539: "https://megamax.me/e/JyNthAOkVWUAX",
+      540: "https://megamax.me/e/E20C3DlxFgnST",
+      541: "https://megamax.me/e/e0h8l6FIhX9v3",
+      542: "https://megamax.me/e/WmfLz9KuIm4Wp",
+      543: "https://megamax.me/e/HdkRGg5FkCuTB",
+      544: "https://megamax.me/e/62YIHT76c5Wf7",
+      545: "https://megamax.me/e/QblMoWnJBNLAM",
+      546: "https://megamax.me/e/xe22G6Gq9YDi8",
+      547: "https://megamax.me/e/weZXEG8pjva6x",
+      548: "https://megamax.me/e/Nt3fCR0eyIGs9",
+      549: "https://megamax.me/e/aQ5i5RUGqFsI4",
+      550: "https://megamax.me/e/78yYftVx4FLzR",
+      551: "https://megamax.me/e/naUngFNfAFqdQ",
+      552: "https://megamax.me/e/4AsOKWkLqacOP",
+      553: "https://megamax.me/e/TL54dwL3enRYx",
+      554: "https://megamax.me/e/L9Qi1jcmvc9AO",
+      555: "https://megamax.me/e/1myOVYEkezdoE",
+      556: "https://megamax.me/e/jzKeiniW9nQjf",
+      557: "https://megamax.me/e/ZPAXLlB29zV2i",
+      558: "https://megamax.me/e/iXHwNh9r3Jomr",
+      559: "https://megamax.me/e/mpMAwvTZ6kgZy",
+      560: "https://megamax.me/e/zFECboOb7OuCX",
+      561: "https://megamax.me/e/2xtM6mLS3Sdby",
+      562: "https://megamax.me/e/ixkhSxGFtKweV",
+      563: "https://megamax.me/e/GwbLK16W7R204",
+      564: "https://megamax.me/e/7W5lSCJKsu9z1",
+      565: "https://megamax.me/e/9zoy46IPIHloh",
+      566: "https://megamax.me/e/GbnKyri4e208x",
+      567: "https://megamax.me/e/S65A7MUSjEYfp",
+      568: "https://megamax.me/e/KdojjSQYPRdja",
+      569: "https://megamax.me/e/YkecrIbtU3j9Z",
+      570: "https://megamax.me/e/r2GLxH66J1ADK",
+      571: "https://megamax.me/e/l8UljX8SJaknu",
+      572: "https://megamax.me/e/3CJvN8OByftFY",
+      573: "https://megamax.me/e/egAciedwSoGVI",
+      574: "https://megamax.me/e/DMyXGyDlfrnrD",
+      575: "https://megamax.me/e/YKUikfVpBccgT",
+      576: "https://megamax.me/e/7o8dGNRuXDgzA",
+      577: "https://megamax.me/e/7TB4fLINmnJXt",
+      578: "https://megamax.me/e/3P9Qn6aMRhzAJ",
+      579: "https://megamax.me/e/hlrmIHSqsuTTJ",
+      580: "https://megamax.me/e/BMl5grfljUVEV",
+      581: "https://megamax.me/e/weGAMakZjLS8j",
+      582: "https://megamax.me/e/EZ1yS3T348VqV",
+      583: "https://megamax.me/e/LsEmLY4HRJStM",
+      584: "https://megamax.me/e/LeKHMAXdQpXFt",
+      585: "https://megamax.me/e/EFkTP7Z519MRF",
+      586: "https://megamax.me/e/secJbLSfKa04z",
+      587: "https://megamax.me/e/YkJk58lHT95IY",
+      588: "https://megamax.me/e/iWa8lfP8tRxAq",
+      589: "https://megamax.me/e/0MGhH0u47tqZc",
+      590: "https://megamax.me/e/9zVzqGIyo0sam",
+      591: "https://megamax.me/e/QmYVYVRBwvAzd",
+      592: "https://megamax.me/e/btLNUdy5kSuFB",
+      593: "https://megamax.me/e/Ql0AWELjYBfqK",
+      594: "https://megamax.me/e/OjkHejUtf5csy",
+      595: "https://megamax.me/e/MdxC4srokiUIj",
+      596: "https://megamax.me/e/lyBBdHluJPMbv",
+      597: "https://megamax.me/e/lZepl69Lwpd8l",
+      598: "https://megamax.me/e/ZecKg2RkxYa0s",
+      599: "https://megamax.me/e/040QUSkZ7rilc",
+      600: "https://megamax.me/e/nNpk5HLBVatYD",
+      601: "https://megamax.me/e/w4AFalTjedGrX",
+      602: "https://megamax.me/e/rFXfZphJu8ShT",
+      603: "https://megamax.me/e/NpHdMgrI5XViE",
+      604: "https://megamax.me/e/0hwjjsDfNlr7a",
+      605: "https://megamax.me/e/eyAuTfNgL5VUd",
+      606: "https://megamax.me/e/dKoHnFD1yGrKd",
+      607: "https://megamax.me/e/36KcVNETnA25V",
+      608: "https://megamax.me/e/mAZkY3m7N1bwG",
+      609: "https://megamax.me/e/l6Z667ZOtYtMr",
+      610: "https://megamax.me/e/O9lRalcIQGdRc",
+      611: "https://megamax.me/e/LaydvjcAoYEUF",
+      612: "https://megamax.me/e/ghCAjYQGehvEo",
+      613: "https://megamax.me/e/LX1Qter2M81vH",
+      614: "https://megamax.me/e/KvLv9Lga9TYWC",
+      615: "https://megamax.me/e/KgGKw9bFHpXy5",
+      616: "https://megamax.me/e/ohW68w9NJ0tV0",
+      617: "https://megamax.me/e/PrFxUZ4QUVf5L",
+      618: "https://megamax.me/e/7Mj66kqCtZdZ2",
+      619: "https://megamax.me/e/AmaWGHGlLxaZD",
+      620: "https://megamax.me/e/tmpXeuXE0aHzM",
+      621: "https://megamax.me/e/5XPEoh5o8pwCc",
+      622: "https://megamax.me/e/Y8uKXHOwY8ywk",
+      623: "https://megamax.me/e/GFL49JKVQUkt0",
+      624: "https://megamax.me/e/ap0TAwjWEJjhU",
+      625: "https://megamax.me/e/vjH4L4XMOz767",
+      626: "https://megamax.me/e/haTfMMxNUyxEV",
+      627: "https://megamax.me/e/SJ8hyYkHpQ31j",
+      628: "https://megamax.me/e/RQMPXJr89toeG",
+      629: "https://megamax.me/e/Opvot4PVl2isv",
+      630: "https://megamax.me/e/tGC08PvOl7zPW",
+      631: "https://megamax.me/e/7Fub9QDNEpwK4",
+      632: "https://megamax.me/e/wYDvTjIZm38Om",
+      633: "https://megamax.me/e/Dh7zqKwQiUjew",
+      634: "https://megamax.me/e/SaHi53dlzQacE",
+      635: "https://megamax.me/e/YKsGvuEODkFed",
+      636: "https://megamax.me/e/t2YrgbjUIFvYQ",
+      637: "https://megamax.me/e/KmodvALMLC8aB",
+      638: "https://megamax.me/e/BtKmjZ0gYRm4e",
+      639: "https://megamax.me/e/wJCYazFWuEVXy",
+      640: "https://megamax.me/e/G4JKymLuV1RLl",
+      641: "https://megamax.me/e/SEZxQigQL7pVu",
+      642: "https://megamax.me/e/rWIrV2QAycuK7",
+      643: "https://megamax.me/e/XWCqVOFeqZiig",
+      644: "https://megamax.me/e/U1yLQTVPEV65R",
+      645: "https://megamax.me/e/4LZxf1BpvDAvo",
+      646: "https://megamax.me/e/s3JPyXaY5NMDh",
+      647: "https://megamax.me/e/GlXCoxFuEkczi",
+      648: "https://megamax.me/e/u2W50QRBops0C",
+      649: "https://megamax.me/e/SjEdFdMGVMNSh",
+      650: "https://megamax.me/e/VGUrzSkL3KFkm",
+      651: "https://megamax.me/e/hW5zGjZrupx8s",
+      652: "https://megamax.me/e/CoyLuyhqICNVs",
+      653: "https://megamax.me/e/j5qwJ8Gnf3Kwl",
+      654: "https://megamax.me/e/4QcPcJuxTnf9t",
+      655: "https://megamax.me/e/ezpJ3FGgBzvs8",
+      656: "https://megamax.me/e/LYZCc1FA3g2Hj",
+      657: "https://megamax.me/e/PRnXNfPe5qN1n",
+      658: "https://megamax.me/e/OCHhSBDFaiRc1",
+      659: "https://megamax.me/e/Sxk9VVSyGJ25j",
+      660: "https://megamax.me/e/ZcWO42HkWFBMY",
+      661: "https://megamax.me/e/O4tUuJF82GZWh",
+      662: "https://megamax.me/e/JTvUOEbZDXuPj",
+      663: "https://megamax.me/e/iZlfB5UaEAqmg",
+      664: "https://megamax.me/e/10Xj3hGIk0VcF",
+      665: "https://megamax.me/e/UOE0FWOMM6iBa",
+      666: "https://megamax.me/e/pfKbjGRjjZIcy",
+      667: "https://megamax.me/e/vfR4vg4Gh1LTN",
+      668: "https://megamax.me/e/VY3quaXNlj1ed",
+      669: "https://megamax.me/e/bSrJMIpQwvWbh",
+      670: "https://megamax.me/e/eS0lU7Pnmcb1z",
+      671: "https://megamax.me/e/n5YqStk8hIKmG",
+      672: "https://megamax.me/e/cj7hYeCzkVFgw",
+      673: "https://megamax.me/e/Z2VVvs63Qo12Z",
+      674: "https://megamax.me/e/iAagUUX4V7MwV",
+      675: "https://megamax.me/e/kOoXRFiZkRy5Q",
+      676: "https://megamax.me/e/WG61YWs3Ppi9g",
+      677: "https://megamax.me/e/e6nJvdAFfg6RL",
+      678: "https://megamax.me/e/yYaHzfjMeVt8B",
+      679: "https://megamax.me/e/e9lxljf2n2aPH",
+      680: "https://megamax.me/e/0iH3Cgw9JVMnh",
+      681: "https://megamax.me/e/B6ZHQAtsyE1NB",
+      682: "https://megamax.me/e/X5qxOa6VTYlut",
+      683: "https://megamax.me/e/mZl32bhTZFvmF",
+      684: "https://megamax.me/e/7bS2SjhpwC30D",
+      685: "https://megamax.me/e/3x5oRi5N3As1q",
+      686: "https://megamax.me/e/n81QzHOfY4oa5",
+      687: "https://megamax.me/e/hEZJNWyV3JVqt",
+      688: "https://megamax.me/e/eUlaogVnh4hBx",
+      689: "https://megamax.me/e/BxPB63fwgRD59",
+      690: "https://megamax.me/e/mkXikDMxkDOzq",
+      691: "https://megamax.me/e/8mSDzTI4g9zuq",
+      692: "https://megamax.me/e/RL98D9Xl7esdZ",
+      693: "https://megamax.me/e/EKGOqapuBussy",
+      694: "https://megamax.me/e/KsHRm09Y8qKEo",
+      695: "https://megamax.me/e/3bAoGLw18xqOM",
+      696: "https://megamax.me/e/IN6yfQQRz5hMy",
+      697: "https://megamax.me/e/0lP1xe65Xbs2C",
+      698: "https://megamax.me/e/R6fl1mb7tLrKI",
+      699: "https://megamax.me/e/6ez3Y9Z81UJn1",
+      700: "https://megamax.me/e/1MEdhgjwd7d3q",
+      701: "https://megamax.me/e/UKdJQagRvtdRS",
+      702: "https://megamax.me/e/BndyRXoftWhlT",
+      703: "https://megamax.me/e/W4aAir0txRIm5",
+      704: "https://megamax.me/e/VKrHjlP5ek7KE",
+      705: "https://megamax.me/e/GU6V75kmximiY",
+      706: "https://megamax.me/e/LEdPd4c5RThK0",
+      707: "https://megamax.me/e/OboPDOnqIRSMe",
+      708: "https://megamax.me/e/MG4dcxWOAhb26",
+      709: "https://megamax.me/e/I3ihZtZvlSr2t",
+      710: "https://megamax.me/e/23hAlRnbKQRj3",
+      711: "https://megamax.me/e/UahfSEnG3jnqU",
+      712: "https://megamax.me/e/y05tEWoLZJ65U",
+      713: "https://megamax.me/e/9AA7Ntj2ILnUj",
+      714: "https://megamax.me/e/JyneRnqi2tYT7",
+      715: "https://megamax.me/e/MbDXExVsPpag5",
+      716: "https://megamax.me/e/JsosqMG0XEN7f",
+      717: "https://megamax.me/e/Bo4JJKiuAs6FP",
+      718: "https://megamax.me/e/BYsBQME58k4mi",
+      719: "https://megamax.me/e/w1UuNDNbXgyBm",
+      720: "https://megamax.me/e/fj6rMwAN5tJ1Y",
+      721: "https://megamax.me/e/UOhtNXBUdT25q",
+      722: "https://megamax.me/e/MyjBLjGskRhcm",
+      723: "https://megamax.me/e/s194XSmYOYTlv",
+      724: "https://megamax.me/e/YWqM9T1U58Vqo",
+      725: "https://megamax.me/e/9EFtLaISSHIBx",
+      726: "https://megamax.me/e/OgALjix4Td48Z",
+      727: "https://megamax.me/e/HUnod9LuI31az",
+      728: "https://megamax.me/e/3rMYoBqKBKXFd",
+      729: "https://megamax.me/e/wE79H4ZnDfZlp",
+      730: "https://megamax.me/e/tOGz8sJgQPtlZ",
+      731: "https://megamax.me/e/WpJRvsqnIMTaR",
+      732: "https://megamax.me/e/AtRWHuNCDHE2m",
+      733: "https://megamax.me/e/VRHaTz34JZSpI",
+      734: "https://megamax.me/e/sJEhwOGCpoJyK",
+      735: "https://megamax.me/e/r4s38ncm7qwWu",
+      736: "https://megamax.me/e/iBdJnWLIFLqGe",
+      737: "https://megamax.me/e/q1ouU8jISzq23",
+      738: "https://megamax.me/e/jUARMLAf9HSW7",
+      739: "https://megamax.me/e/LcufiivjAVK7f",
+      740: "https://megamax.me/e/BDyPuIBuL51lo",
+      741: "https://megamax.me/e/viJtbM5GpvtfQ",
+      742: "https://megamax.me/e/2ED2fn7N2wPuB",
+      743: "https://megamax.me/e/5unGojdFqu7k5",
+      744: "https://megamax.me/e/LG7iVvoeuYTex",
+      745: "https://megamax.me/e/Zcfs3FW6hVaMk",
+      746: "https://megamax.me/e/vbnZYm112Gndv",
+      747: "https://megamax.me/e/q3zfMaaYtbf7w",
+      748: "https://megamax.me/e/BEowIkg14mf7O",
+      749: "https://megamax.me/e/d1HP7o5WOM7SY",
+      750: "https://megamax.me/e/y4xy7FrxlTRqt",
+      751: "https://megamax.me/e/aDLQ4pDY0TIPl",
+      752: "https://megamax.me/e/uIt4PkFQcF9lO",
+      753: "https://megamax.me/e/3zJVsyAdIvrMH",
+      754: "https://megamax.me/e/Bf777LXEIPxkp",
+      755: "https://megamax.me/e/QEdMq58kCYx5U",
+      756: "https://megamax.me/e/ESXaeBwJeZB3p",
+      757: "https://megamax.me/e/mEzuSUC07RwbB",
+      758: "https://megamax.me/e/LUfMpb7qD9l8i",
+      759: "https://megamax.me/e/hUFg0L9PSbn5J",
+      760: "https://megamax.me/e/RmziBUQo0qNEs",
+      761: "https://megamax.me/e/kVgqUZpBArKEo",
+      762: "https://megamax.me/e/F5xvBZZrMirna",
+      763: "https://megamax.me/e/71MYZ8VDN845M",
+      764: "https://megamax.me/e/ROgHava6aN05i",
+      765: "https://megamax.me/e/9xQRhuxvAOkOK",
+      766: "https://megamax.me/e/8aJNm1nr3n5YG",
+      767: "https://megamax.me/e/9VVi9FKk0Xwq3",
+      768: "https://megamax.me/e/HoBS7FpCZMbzM",
+      769: "https://megamax.me/e/ltWt5KPyfasL1",
+      770: "https://megamax.me/e/NBIE742WoMvgf",
+      771: "https://megamax.me/e/sRpQCAWA3mytF",
+      772: "https://megamax.me/e/SimqVhMnUXOd5",
+      773: "https://megamax.me/e/DQW4rxK5GUCwR",
+      774: "https://megamax.me/e/C2LuaXVJCmNZz",
+      775: "https://megamax.me/e/DtiYm6Nbkc2cc",
+      776: "https://megamax.me/e/YwsmScKdIiDIX",
+      777: "https://megamax.me/e/jH02w1Y9EheJC",
+      778: "https://megamax.me/e/3U71dVswdxgAX",
+      779: "https://megamax.me/e/BwxzoY9W5RD7F",
+      780: "https://megamax.me/e/0bX93QsGA9VAH",
+      781: "https://megamax.me/e/FNt90lf3cq2iV",
+      782: "https://megamax.me/e/KO8vIDEGbMxl9",
+      783: "https://megamax.me/e/ejdk63qZStisj",
+      784: "https://megamax.me/e/WPydH91cC4IhM",
+      785: "https://megamax.me/e/yGRoKYfX7Uecd",
+      786: "https://megamax.me/e/pNzvsWpHIzO79",
+      787: "https://megamax.me/e/5P1xi7lPGcVlI",
+      788: "https://megamax.me/e/y1xsGzFaP2SER",
+      789: "https://megamax.me/e/dfHDUf6aqPDkJ",
+      790: "https://megamax.me/e/2FZngcefoMoWV",
+      791: "https://megamax.me/e/o8rqLfo3ZnK2z",
+      792: "https://megamax.me/e/ovDS1PtZq60G3",
+      793: "https://megamax.me/e/tdKWJ3ogGN6lP",
+      794: "https://megamax.me/e/dDU0RnkF9jqbk",
+      795: "https://megamax.me/e/aFrdlwNaEqIlW",
+      796: "https://megamax.me/e/NcYaHuaGh0vXK",
+      797: "https://megamax.me/e/XTteApLiNf5xa",
+      798: "https://megamax.me/e/FjOcRQscuGsjU",
+      799: "https://megamax.me/e/o4dv8h96vnqTp",
+      800: "https://megamax.me/e/Rl5MN29iwLGVl",
+      801: "https://megamax.me/e/DcT2P06rvy3ry",
+      802: "https://megamax.me/e/t0OL5sVaAcvaF",
+      803: "https://megamax.me/e/4hdpTZR7IQFv7",
+      804: "https://megamax.me/e/atLx7NietSBrx",
+      805: "https://megamax.me/e/tfsQwMhM7HjHm",
+      806: "https://megamax.me/e/qaCS7YTzUe3xU",
+      807: "https://megamax.me/e/wdyGxnf4ePzQ7",
+      808: "https://megamax.me/e/gXf4OBS33OZ8j",
+      809: "https://megamax.me/e/N5IuS1DHS225t",
+      810: "https://megamax.me/e/GatJduPvnZKnP",
+      811: "https://megamax.me/e/1jruKD0TP3uk7",
+      812: "https://megamax.me/e/0zuBA2zIC4aiU",
+      813: "https://megamax.me/e/m8YfvMcQYVNvC",
+      814: "https://megamax.me/e/TYiFdcGFgYCFB",
+      815: "https://megamax.me/e/BUxaHn4QyfcIc",
+      816: "https://megamax.me/e/mCCasnKVB3DB1",
+      817: "https://megamax.me/e/oJsAtkNrL3le7",
+      818: "https://megamax.me/e/SvxuMAdUAaEnA",
+      819: "https://megamax.me/e/GjI0m01YAo1kG",
+      820: "https://megamax.me/e/jUaYDooFm5AaZ",
+      821: "https://megamax.me/e/ELiTyhxcudMH2",
+      822: "https://megamax.me/e/0RDm2BxLhDBgO",
+      823: "https://megamax.me/e/bAtAPkRFRSKXk",
+      824: "https://megamax.me/e/EyaLq5VSML8f1",
+      825: "https://megamax.me/e/iCm3xInjpOwt0",
+      826: "https://megamax.me/e/lGYscIY3Mkl3L",
+      827: "https://megamax.me/e/rzbt0QZfgIsRJ",
+      828: "https://megamax.me/e/st3qtwKHxIW7X",
+      829: "https://megamax.me/e/m8j1lb0BN2Lvn",
+      830: "https://megamax.me/e/ZdsQVDY9RD1XD",
+      831: "https://megamax.me/e/V6Tg5KcZYoWIr",
+      832: "https://megamax.me/e/8SvwHVFn2jCX3",
+      833: "https://megamax.me/e/mTsTvKqlnN3cE",
+      834: "https://megamax.me/e/gwERvOPRGT6iP",
+      835: "https://megamax.me/e/gduY9YTimzaWv",
+      836: "https://megamax.me/e/xqoF6nIlqirQa",
+      837: "https://megamax.me/e/MHFHnMaYtugeP",
+      838: "https://megamax.me/e/AlxoQ3yUUVVSW",
+      839: "https://megamax.me/e/hlNkLYoAHNu5u",
+      840: "https://megamax.me/e/Lxft1wpvxeofA",
+      841: "https://megamax.me/e/nVll8jc013IXr",
+      842: "https://megamax.me/e/zX01uGSKeN5uW",
+      843: "https://megamax.me/e/f8uMetanMUTt7",
+      844: "https://megamax.me/e/j2UpBi8N9imwW",
+      845: "https://megamax.me/e/z2iwuBOFt6XCX",
+      846: "https://megamax.me/e/0VOnBp4frrhdO",
+      847: "https://megamax.me/e/UJoksJ0rhhblk",
+      848: "https://megamax.me/e/twdXWhA3sCPld",
+      849: "https://megamax.me/e/1j7i0fJHXj6sZ",
+      850: "https://megamax.me/e/cyxR8r6etCcfU",
+      851: "https://megamax.me/e/8N9VGPaXTo2WA",
+      852: "https://megamax.me/e/9QPTsciVf21cs",
+      853: "https://megamax.me/e/rptUXwN8dSDac",
+      854: "https://megamax.me/e/Dqm9bvsQRfoWr",
+      855: "https://megamax.me/e/JnQ3ABbf4G9tk",
+      856: "https://megamax.me/e/PeY1Yk84gP8E6",
+      857: "https://megamax.me/e/10SBXTXw9lROx",
+      858: "https://megamax.me/e/gTG6s0IH9Pr87",
+      859: "https://megamax.me/e/n0yaq0CH0dORx",
+      860: "https://megamax.me/e/8n51IAq2L4Vv3",
+      861: "https://megamax.me/e/W0lvEiYEx9Rgn",
+      862: "https://megamax.me/e/P8vDcwIJpK2b7",
+      863: "https://megamax.me/e/sX1vV9ZiHt90G",
+      864: "https://megamax.me/e/8acn60IMLMg4a",
+      865: "https://megamax.me/e/EC7LvIoNNXiSg",
+      866: "https://megamax.me/e/GfXVMxOVzvacr",
+      867: "https://megamax.me/e/c3ZVxe34gNs5w",
+      868: "https://megamax.me/e/DOaRe9CJhlEoq",
+      869: "https://megamax.me/e/jzrAYAZL1Thik",
+      870: "https://megamax.me/e/RRtHoFXI9cUUL",
+      871: "https://megamax.me/e/x1Qjg214D2gja",
+      872: "https://megamax.me/e/eZlRzvz7nNUdd",
+      873: "https://megamax.me/e/CgIIJ8hfjt23N",
+      874: "https://megamax.me/e/HkyWh78LKCvb7",
+      875: "https://megamax.me/e/7R97R9sq1LRw9",
+      876: "https://megamax.me/e/ggSyCMtAQGaAJ",
+      877: "https://megamax.me/e/nUYYiNP9sS9eB",
+      878: "https://megamax.me/e/z6AwPuj6EWrKD",
+      879: "https://megamax.me/e/f8NvzOM7tg9H6",
+      880: "https://megamax.me/e/Trpb6Stia9JlD",
+      881: "https://megamax.me/e/gvLEKDKa9QvWn",
+      882: "https://megamax.me/e/TaYyYk57NwI7K",
+      883: "https://megamax.me/e/uXVigU0OQWXIZ",
+      884: "https://files.catbox.moe/0ft6p3.mp4",
+      885: "https://megamax.me/e/KSOdmHJ31Cf13",
+      886: "https://megamax.me/e/a4fdxWcac9Ncm",
+      887: "https://megamax.me/e/b0GQ1GqMJQkYz",
+      888: "https://megamax.me/e/FfBGCfZsAORJB",
+      889: "https://megamax.me/e/sS5ZPexPkQnN4",
+      890: "https://megamax.me/e/yzSgla8ZVpHtX",
+      891: "https://megamax.me/e/L5pJPXwxgqAE5",
+      892: "https://megamax.me/e/htNJ0U45IFMUS",
+      893: "https://megamax.me/e/ePmnw58OdRUBv",
+      894: "https://megamax.me/e/UBlw8OOtTG6XJ",
+      895: "https://megamax.me/e/PmKiYUdNaceEd",
+      896: "https://megamax.me/e/9RAV6T7IKQOlC",
+      897: "https://megamax.me/e/cQzKdDfn9cIyH",
+      898: "https://megamax.me/e/GxOa2iqthKSnU",
+      899: "https://megamax.me/e/dSRD9Ob92WXHH",
+      900: "https://megamax.me/e/DusrUIhPvlKVn",
+      901: "https://megamax.me/e/kLvSRDcfTmEzh",
+      902: "https://megamax.me/e/C3Rhi7Nh8HffU",
+      903: "https://megamax.me/e/Cc239p7JKAe4m",
+      904: "https://megamax.me/e/x5l9v4gNzAAgn",
+      905: "https://megamax.me/e/Ep6iUgcYUJyoq",
+      906: "https://megamax.me/e/NnXxiWY35Iww6",
+      907: "https://megamax.me/e/IOTchJRRJ2cOv",
+      908: "https://megamax.me/e/VYGu83Selz1if",
+      909: "https://megamax.me/e/NrgfBGJLz35vv",
+      910: "https://megamax.me/e/Q2cuo58q7svQ6",
+      911: "https://megamax.me/e/xhVGmQ1EPpt6L",
+      912: "https://megamax.me/e/tkymLlSAqpIOe",
+      913: "https://megamax.me/e/CgUlhSnontfiW",
+      914: "https://megamax.me/e/iOqpL82WdlpBg",
+      915: "https://megamax.me/e/csMrchPcXshXu",
+      916: "https://megamax.me/e/stykbf3AddKpY",
+      917: "https://megamax.me/e/gkaxegmqRy1wm",
+      918: "https://megamax.me/e/KbHsYYPInx0hn",
+      919: "https://megamax.me/e/lQJHkTvxErpGV",
+      920: "https://megamax.me/e/mAOVaVhaciIVu",
+      921: "https://megamax.me/e/wz6T9v53b62Sg",
+      922: "https://megamax.me/e/pYnj8HkGhXvnn",
+      923: "https://megamax.me/e/cA2CC2ykYDolm",
+      924: "https://megamax.me/e/Je3fPSHBDYlZ3",
+      925: "https://megamax.me/e/6VjXe68c4aq9Z",
+      926: "https://megamax.me/e/o05yxpxPvzyu3",
+      927: "https://megamax.me/e/Dzgdl1Zn3Ka6I",
+      928: "https://megamax.me/e/C2fwcANkkvSUE",
+      929: "https://megamax.me/e/JjExJjfJzUVBe",
+      930: "https://megamax.me/e/O6m5Qyw0kB4I7",
+      931: "https://megamax.me/e/ndXaM6DeY5Y72",
+      932: "https://megamax.me/e/wjfpW7pGGlk4r",
+      933: "https://megamax.me/e/q1CFMsCA1nZfL",
+      934: "https://megamax.me/e/m8Pwl8bn94XhF",
+      935: "https://megamax.me/e/JHTpjK2de7wGL",
+      936: "https://megamax.me/e/fItjoZHxA8goY",
+      937: "https://megamax.me/e/yqxCiL8zqeljw",
+      938: "https://megamax.me/e/KgY62T5qQ9rPo",
+      939: "https://megamax.me/e/lfn6UbARnmWMk",
+      940: "https://megamax.me/e/1JrCTZeWlQ53k",
+      941: "https://megamax.me/e/zk5xG3Vpkmjz7",
+      942: "https://megamax.me/e/r3Lung0QMqws5",
+      943: "https://megamax.me/e/w6qi9wwXKuUs3",
+      944: "https://megamax.me/e/Gk0pbW3UcpzQp",
+      945: "https://megamax.me/e/kx5iYYov5bbVP",
+      946: "https://megamax.me/e/puRK2zNwxs5l3",
+      947: "https://megamax.me/e/awLIzG9rDv6ac",
+      948: "https://megamax.me/e/5nOa62gudyp68",
+      949: "https://megamax.me/e/ovUSfry0zY3bB",
+      950: "https://megamax.me/e/0mXTAfNR8eEaW",
+      951: "https://megamax.me/e/Z4hD70sX18ROR",
+      952: "https://megamax.me/e/QwBy6bjN89VM2",
+      953: "https://megamax.me/e/WiqrtrmdWfQ5I",
+      954: "https://megamax.me/e/eKD3Bj9kdkC76",
+      955: "https://megamax.me/e/YWaRo5fBTpWcR",
+      956: "https://megamax.me/e/WV54ws2V7PZmG",
+      957: "https://megamax.me/e/8Sh9uofsUjqXc",
+      958: "https://megamax.me/e/eSDgzbesPQdEJ",
+      959: "https://megamax.me/e/BEokWKWjqcMIt",
+      960: "https://megamax.me/e/AeZDws8g49Q01",
+      961: "https://megamax.me/e/ItUQAnkAOcqFH",
+      962: "https://megamax.me/e/tvZk4XAJ8dpIX",
+      963: "https://megamax.me/e/3qFwr7qU0KKyQ",
+      964: "https://megamax.me/e/5FDz39q6CoCCc",
+      965: "https://megamax.me/e/lwzJV6g4Ssmh3",
+      966: "https://megamax.me/e/e7B5Jn2N8vAf9",
+      967: "https://megamax.me/e/aUcxw0xn3mEHH",
+      968: "https://megamax.me/e/uJTuSuIZrwv3T",
+      969: "https://megamax.me/e/MsqXAOCvTaD3V",
+      970: "https://megamax.me/e/KT2A1TRektM7U",
+      971: "https://megamax.me/e/49EfzebNsRMy7",
+      972: "https://megamax.me/e/kIq5Jsku0o3Fa",
+      973: "https://megamax.me/e/88vbtdI1QaKoH",
+      974: "https://megamax.me/e/NQjyP45Bc7GDs",
+      975: "https://megamax.me/e/Tdlupklxr3r3F",
+      976: "https://megamax.me/e/YMIczSY0sn7JY",
+      977: "https://megamax.me/e/PaoYVKQuzwDOd",
+      978: "https://megamax.me/e/gRXyFzUrWZd6o",
+      979: "https://megamax.me/e/6JcDgzPPVpasW",
+      980: "https://megamax.me/e/5tZZoPZp2DuHx",
+      981: "https://megamax.me/e/Y48vAxUHhuP70",
+      982: "https://megamax.me/e/AxQNhSijOMmBI",
+      983: "https://megamax.me/e/lmsc0fyrwnVxS",
+      984: "https://megamax.me/e/6WveIWhUaii3C",
+      985: "https://megamax.me/e/vnTBOHlcQ1it3",
+      986: "https://megamax.me/e/vixm41yuMTIP3",
+      987: "https://megamax.me/e/RhYcQnwaY0Mal",
+      988: "https://megamax.me/e/NTTYwVWLUlLzA",
+      989: "https://megamax.me/e/MCyALMt51K0Bw",
+      990: "https://megamax.me/e/UXfLnRT60WLUH",
+      991: "https://megamax.me/e/j7dDRh0pKS0tk",
+      992: "https://megamax.me/e/RFyu5GzTPsUjK",
+      993: "https://megamax.me/e/5uQDCFAXlVS2T",
+      994: "https://megamax.me/e/49f2gzhC1ERrk",
+      995: "https://megamax.me/e/CNbybhDkJ7Tw1",
+      996: "https://megamax.me/e/9bei2ObWV4V89",
+      997: "https://megamax.me/e/xqaTIOdwqDOuN",
+      998: "https://megamax.me/e/FjxsCKCfNy5pe",
+      999: "https://megamax.me/e/02doNXHoapBGT",
+      1000: "https://megamax.me/e/9LxOf0G4XUzEp",
+      1001: "https://megamax.me/e/55GJIDMEHaCca",
+      1002: "https://megamax.me/e/N4X1lKUGMWRXH",
+      1003: "https://megamax.me/e/hHucwTIMGB1Dp",
+      1004: "https://megamax.me/e/n1Pvfjdk8OpRi",
+      1005: "https://megamax.me/e/mjsOXsOO3KwrL",
+      1006: "https://megamax.me/e/9bDCCqKck2F7e",
+      1007: "https://megamax.me/e/rg4Y8d0DFrEz4",
+      1008: "https://megamax.me/e/ZN6nIRoQtkB4G",
+      1009: "https://megamax.me/e/oKrPtbJMe1EsS",
+      1010: "https://megamax.me/e/FU1kfqUfWxmwO",
+      1011: "https://megamax.me/e/CrFErObOccoTb",
+      1012: "https://megamax.me/e/3xEtPrAvJXkV2",
+      1013: "https://megamax.me/e/AtZO3g8HQm53Q",
+      1014: "https://megamax.me/e/yoMsAY9mv2GQo",
+      1015: "https://megamax.me/e/HQuD7fwDsvHzm",
+      1016: "https://megamax.me/e/Q3Tjwc0OZkMfk",
+      1017: "https://megamax.me/e/YrDhR6lGEZyps",
+      1018: "https://megamax.me/e/YQMPdC9FJHbnh",
+      1019: "https://megamax.me/e/xRFBLuT7XHviI",
+      1020: "https://megamax.me/e/1CKYCraJT4c7Z",
+      1021: "https://megamax.me/e/tV0ENf5G8Vv0L",
+      1022: "https://megamax.me/e/RWdQcG6Bix2b0",
+      1023: "https://megamax.me/e/3OUK1DqIROl1j",
+      1024: "https://megamax.me/e/AXNbDRor6aW4W",
+      1025: "https://megamax.me/e/sV09E3oPcJdWi",
+      1026: "https://megamax.me/e/GF1wYpGragtAM",
+      1027: "https://megamax.me/e/c7VTgfSqkvjDG",
+      1028: "https://megamax.me/e/nkMvGc8T2rNo4",
+      1029: "https://megamax.me/e/kzOCtt6VQiLcD",
+      1030: "https://megamax.me/e/RHf5uwzuaBawY",
+      1031: "https://megamax.me/e/4tXWEVAAEzwYE",
+      1032: "https://megamax.me/e/O1pCzCdnvHbi9",
+      1033: "https://megamax.me/e/KIAwiaG7fnNOe",
+      1034: "https://megamax.me/e/fbjDwnlJUth5T",
+      1035: "https://megamax.me/e/jYlcd1fu3Lmak",
+      1036: "https://megamax.me/e/eYgiJ3Y5GEpxy",
+      1037: "https://megamax.me/e/hOJQnkZESrQeG",
+      1038: "https://megamax.me/e/HrxyWpRfyF7GN",
+      1039: "https://megamax.me/e/CixBjSXOIdmXL",
+      1040: "https://megamax.me/e/XYUD05r35l6HV",
+      1041: "https://megamax.me/e/ECKXRdcbrX2e2",
+      1042: "https://megamax.me/e/7KYFzlkw1YgbR",
+      1043: "https://megamax.me/e/TArcNnSYY1v0K",
+      1044: "https://megamax.me/e/mX5kgwOOoyPz6",
+      1045: "https://megamax.me/e/zMjk6U5JATjTl",
+      1046: "https://megamax.me/e/rQunCcjj2sv7Y",
+      1047: "https://megamax.me/e/I16rr8FzMJPVy",
+      1048: "https://megamax.me/e/nPokXGKmWwgW3",
+      1049: "https://megamax.me/e/fkSl7BZxvlfjk",
+      1050: "https://megamax.me/e/jinY15dGJOC5X",
+      1051: "https://megamax.me/e/VaLGO9qrqlNoC",
+      1052: "https://megamax.me/e/PXjagXQEYCQcU",
+      1053: "https://megamax.me/e/4e63fZHuOfxrJ",
+      1054: "https://megamax.me/e/ndm7yMdxlrkia",
+      1055: "https://megamax.me/e/AQO42iI9QunRB",
+      1056: "https://megamax.me/e/UuAd7QsuV2fR9",
+      1057: "https://megamax.me/e/c5ohELFeRSr6g",
+      1058: "https://megamax.me/e/5bAuE9vC6Pto3",
+      1059: "https://megamax.me/e/KVDmBpIjc26eh",
+      1060: "https://megamax.me/e/O35ES8ln1Xx2a",
+      1061: "https://megamax.me/e/dU9aMxAYhPAYh",
+      1062: "https://megamax.me/e/jXdSNIFEPL6k3",
+      1063: "https://megamax.me/e/6fgBlts6zUdlx",
+      1064: "https://megamax.me/e/OXzhlWZyflJy2",
+      1065: "https://megamax.me/e/UXqGty3t15etG",
+      1066: "https://megamax.me/e/iaL59oiwOwOPO",
+      1067: "https://megamax.me/e/S6vf6FQnnQCFp",
+      1068: "https://megamax.me/e/05igNmFLv4wzk",
+      1069: "https://megamax.me/e/TZ7fW9ioBcPbw",
+      1070: "https://megamax.me/e/6My5SJnqxEkB0",
+      1071: "https://megamax.me/e/CiITQm3RrajUs",
+      1072: "https://megamax.me/e/cGhnJuxgTQwvJ",
+      1073: "https://megamax.me/e/xcZdgPbaVTGlG",
+      1074: "https://megamax.me/e/W893IMOoW7nNI",
+      1075: "https://megamax.me/e/3MvlUuPlh4reH",
+      1076: "https://megamax.me/e/QToUpUU5oTPk4",
+      1077: "https://megamax.me/e/jhILBD2GA2NWs",
+      1078: "https://megamax.me/e/F7pVWNCrAI3LD",
+      1079: "https://megamax.me/e/Kx3MJ9fp5s3QO",
+      1080: "https://megamax.me/e/puKPXlrwiIjWK",
+      1081: "https://megamax.me/e/AAgzqGAFVUE9a",
+      1082: "https://megamax.me/e/khAbmW7ep6lUX",
+      1083: "https://megamax.me/e/kwosNzgAa76IZ",
+      1084: "https://megamax.me/e/GnN2TPPp06JAm",
+      1085: "https://megamax.me/e/dF7404sfrRLCP",
+      1086: "https://megamax.me/e/AJM5ntjsUa35S",
+      1087: "https://megamax.me/e/c2EvR9V6C1JMy",
+      1088: "https://megamax.me/e/WX2icXeCLb2wH",
+      1089: "https://megamax.me/e/cBzNWOMHLloAv",
+      1090: "https://megamax.me/e/xS9gRTNnpNfWl",
+      1091: "https://megamax.me/e/zmrtmEB4J6ueq",
+      1092: "https://megamax.me/e/B4xTBmN7Gs3pN",
+      1093: "https://megamax.me/e/avHBwrB31h2UN",
+      1094: "https://megamax.me/e/k62JHsHd7GWNL",
+      1095: "https://megamax.me/e/JzRbThnPF44tM",
+      1096: "https://megamax.me/e/7ZJ5RfFuXbdCx",
+      1097: "https://megamax.me/e/Roq7PcTgDwh0J",
+      1098: "https://megamax.me/e/G6q9xz4nfrmnt",
+      1099: "https://megamax.me/e/WUmr4EHpc4ADc",
+      1100: "https://megamax.me/e/cwzPT8e3rmFsB",
+      1101: "https://megamax.me/e/NgGWDawo41nrN",
+      1102: "https://megamax.me/e/02peLhqTZbOgB",
+      1103: "https://megamax.me/e/dw7tqAggk8cOk",
+      1104: "https://megamax.me/e/IQuULXguljBM2",
+      1105: "https://megamax.me/e/EcNk6a0NPmxec",
+      1106: "https://megamax.me/e/axBELtrxO3D6d",
+      1107: "https://megamax.me/e/GqADJA7FkMFnM",
+      1108: "https://megamax.me/e/HgBZEgrlyMe7C",
+      1109: "https://megamax.me/e/bBxLu7ROcWI8J",
+      1110: "https://megamax.me/e/tBrtdvHycwvZi",
+      1111: "https://megamax.me/e/nOIoXBNi8fGNb",
+      1112: "https://megamax.me/e/i5WFMeipqGuTd",
+      1113: "https://megamax.me/e/cOHGWAbcdcift",
+      1114: "https://megamax.me/e/JcSwFNxJCGyYh",
+      1115: "https://megamax.me/e/YL6zR8i71Dwf5",
+      1116: "https://megamax.me/e/DX6hjn1lO5HJb",
+      1117: "https://megamax.me/e/nYUsOw0kVNhZ7",
+      1118: "https://megamax.me/e/8fVwkZnKvfWkL",
+      1119: "https://megamax.me/e/woILvsXqSsM4V",
+      1120: "https://megamax.me/e/vM0X4FQZt0ndw",
+      1121: "https://megamax.me/e/ArEKQJ83XbEHB",
+      1122: "https://megamax.me/e/MHuGJcnXzq4WB",
+      1123: "https://megamax.me/e/UCsG3Z0GP5btC",
+      1124: "https://megamax.me/e/LBLo2ykFbZBUs",
+      1125: "https://megamax.me/e/soG79O3E9uOaM",
+      1126: "https://megamax.me/e/WUBRQOp4vmplf",
+      1127: "https://megamax.me/e/aSEfpbqHgj8Qk",
+      1128: "https://megamax.me/e/7ecabsh4IMO1W",
+      1129: "https://megamax.me/e/J5PLcgHCgcI8k",
+      1130: "https://megamax.me/e/UW7jko3lhPP4d",
+      1131: "https://megamax.me/e/J1KuC1OMYFb9l",
+      1132: "https://megamax.me/e/QNT5HoJvkEXS9",
+      1133: "https://megamax.me/e/EnxBVtboAcOz2",
+      1134: "https://megamax.me/e/9Is6PmGvGbZmm",
+      1135: "https://megamax.me/e/joG0ZYE6EbTN8",
+      1136: "https://megamax.me/e/lhduGzRyUSX52",
+      1137: "https://megamax.me/e/rQSFrWw8GgAzr",
+      1138: "https://megamax.me/e/LTREFaUfphOTJ",
+      1139: "https://megamax.me/e/rdXEONTojdH69",
+      1140: "https://megamax.me/e/DqnUAn28rWxbR",
+      1141: "https://megamax.me/e/mmfkV9lY0nNP4",
+      1142: "https://megamax.me/e/6MkbnTVAdKArz",
+      1143: "https://megamax.me/e/WgQ2TONgO5hPA",
+      1144: "https://megamax.me/e/7vaHIXz4JSkSI",
+      1145: "https://megamax.me/e/c5WMPUgEJB5kU",
+      1146: "https://megamax.me/e/SsmNdYB2Rocpa",
+      1147: "https://megamax.me/e/Sa8hk47Oq5jlB",
+      1148: "https://megamax.me/e/30NNKbwwEE9tu",
+      1149: "https://megamax.me/e/oSDq34fquuF2r",
+      1150: "https://megamax.me/e/LQzI8XNjQP3N0",
+      1151: "https://megamax.me/e/DFZssJeBBygeS",
+      1152: "https://megamax.me/e/TQ0SYZZWVr7rr",
+      1153: "https://megamax.me/e/WwZILpuOtKFHZ",
+      1154: "https://megamax.me/e/ord2CE1vqUdpY",
+      1155: "https://megamax.me/e/nAJIOgPlspL7X",
+      1156: "https://megamax.me/e/8IqB1sg84FrkA",
+      1157: "https://megamax.me/e/AA41KQ0Ad34qY",
+      1158: "https://megamax.me/e/Tl1KGjYfM8VVo",
+      1159: "https://megamax.me/e/CIiO4HxlJouUW",
+      1160: "https://megamax.me/e/ZXaZTJjcVghaW",
+      1161: "https://megamax.me/e/SM6niox8BnO5m",
+      1162: "https://megamax.me/e/JDGlOsf2SPC4G",
+      1163: "https://megamax.me/e/mW0sGY2buVbA8",
+      1164: "https://megamax.me/e/mJdAPgyiwoKU9",
+      1165: "https://megamax.me/e/P4lyd9Purjvx9",
+      1166: "https://megamax.me/e/RiKzHpnl8gg3J",
+      1167: "https://megamax.me/e/lvofy6kbP3SGC",
+      1168: "https://megamax.me/e/JIbt3iaCK1gpl",
+      1169: "https://megamax.me/e/brLtdUMF2CdEP",
+      1170: "https://megamax.me/e/vbN7R2L3I9iN3",
+      1171: "https://megamax.me/e/yB67hpJWk3959",
+      1172: "https://megamax.me/e/fu4mikZCKMMa8",
+      1173: "https://megamax.me/e/kDZsQh6HOM6Aa",
+      1174: "https://megamax.me/e/CMcb62SYP6GYC",
+      1175: "https://megamax.me/e/ldbc5EGb6iIAW",
+      1176: "https://megamax.me/e/zFVfTe4ZfDvEu",
+      1177: "https://megamax.me/e/oarWpUSdBevyi",
+      1178: "https://megamax.me/e/ndWmAy1rlN4wt",
+      1179: "https://megamax.me/e/uacWNICzdglSs",
+      1180: "https://megamax.me/e/1IEgRzNGR27GW",
+
+    };
+  </script>
+
+  <!-- الهيدر العلوي -->
+  <header class="sticky top-0 z-40 bg-ocean-950/85 backdrop-blur-md border-b border-ocean-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <!-- شعار قبعة القش (SVG) -->
+        <div
+          class="w-10 h-10 rounded-xl bg-gradient-to-br from-pirate-gold to-pirate-amber flex items-center justify-center shadow-lg shadow-pirate-gold/20">
+          <svg viewBox="0 0 64 64" class="w-7 h-7" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <ellipse cx="32" cy="40" rx="26" ry="8" fill="#081426" />
+            <path d="M16 38C16 24 23 16 32 16C41 16 48 24 48 38H16Z" fill="#081426" />
+            <rect x="17" y="30" width="30" height="5" rx="2" fill="#e63946" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-lg sm:text-xl font-black tracking-tight text-white leading-none">ون بيس <span
+              class="text-pirate-gold">One Piece</span></h1>
+          <p class="text-[11px] text-slate-400 mt-0.5">بوابة مشاهدة الحلقات (1 - <span class="total-ep">1180</span>)</p>
+        </div>
+      </div>
+
+      <nav class="hidden sm:flex items-center gap-2">
+        <a href="https://jassar-conan.github.io/jassar-conan/"
+          class="px-4 py-2 rounded-xl text-sm font-bold text-slate-200 hover:text-pirate-gold hover:bg-ocean-800/70 transition">
+          موقع كونان</a>
+        <a href="#episodes-section"
+          class="px-4 py-2 rounded-xl text-sm font-bold bg-pirate-red hover:bg-red-600 text-white shadow-lg shadow-pirate-red/20 transition">قائمة
+          الحلقات</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- بانر الهيرو (Hero Banner) -->
+    <section class="relative overflow-hidden border-b border-ocean-800/70">
+      <!-- خلفية درامية متدرجة -->
+      <div class="absolute inset-0 bg-gradient-to-l from-ocean-950 via-ocean-900/95 to-ocean-950"></div>
+      <div class="absolute -left-24 -top-24 w-96 h-96 bg-pirate-gold/10 rounded-full blur-3xl"></div>
+      <div class="absolute right-0 bottom-0 w-96 h-96 bg-pirate-red/10 rounded-full blur-3xl"></div>
+
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-14 lg:py-16">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <!-- النصوص -->
+          <div class="lg:col-span-7 text-center lg:text-right space-y-5">
+            <div
+              class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-ocean-800/80 border border-pirate-gold/30 text-pirate-gold text-xs font-bold">
+              <span class="w-2 h-2 rounded-full bg-pirate-red animate-pulse"></span>
+              مغامرة الجراند لاين • جميع الحلقات متوفرة للتضمين
+            </div>
+
+            <h2 class="text-4xl sm:text-5xl lg:text-6xl font-black text-white leading-tight">
+              ون بيس <span
+                class="text-transparent bg-clip-text bg-gradient-to-l from-pirate-gold via-yellow-300 to-pirate-amber">-
+                One Piece</span>
+            </h2>
+
+            <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0">
+              انطلق مع <span class="text-white font-bold">مونكي دي لوفي</span> وطاقم قبعة القش في رحلتهم الأسطورية عبر
+              البحار للعثور على الكنز الأعظم «ون بيس» وتحقيق حلم ملك القراصنة. تصفّح جميع الحلقات من الحلقة <span
+                class="text-pirate-gold font-bold">1</span> حتى <span class="text-pirate-gold font-bold"><span class="total-ep">1180</span></span>
+              وشاهدها مباشرة عبر المشغل الداخلي.
+            </p>
+
+            <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-2">
+              <a href="#player-section"
+                class="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-gradient-to-l from-pirate-gold to-pirate-amber text-ocean-950 font-extrabold shadow-lg shadow-pirate-gold/25 hover:brightness-110 transition">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M8 5v14l11-7z" />
+                </svg>
+                ابدأ المشاهدة
+              </a>
+              <a href="#episodes-section"
+                class="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-ocean-800/80 border border-ocean-700 text-white font-bold hover:border-pirate-gold/60 transition">
+                تصفح الحلقات (1 - <span class="total-ep">1180</span>)
+              </a>
+            </div>
+
+            <!-- إحصائيات سريعة -->
+            <div class="grid grid-cols-3 gap-3 max-w-md mx-auto lg:mx-0 pt-4">
+              <div class="bg-ocean-900/80 border border-ocean-800 rounded-2xl p-3 text-center">
+                <div class="text-xl sm:text-2xl font-black text-pirate-gold" id="stat-total">1180</div>
+                <div class="text-[11px] text-slate-400 font-semibold">إجمالي الحلقات</div>
+              </div>
+              <div class="bg-ocean-900/80 border border-ocean-800 rounded-2xl p-3 text-center">
+                <div class="text-xl sm:text-2xl font-black text-emerald-400" id="stat-linked">0</div>
+                <div class="text-[11px] text-slate-400 font-semibold">روابط مضافة</div>
+              </div>
+              <div class="bg-ocean-900/80 border border-ocean-800 rounded-2xl p-3 text-center">
+                <div class="text-xl sm:text-2xl font-black text-pirate-red">HD</div>
+                <div class="text-[11px] text-slate-400 font-semibold">مشغل داخلي</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- صورة الأنمي (يمكنك تغيير رابط src هنا بسهولة بأي صورة ون بيس تعجبك) -->
+          <div class="lg:col-span-5 flex justify-center">
+            <div class="relative w-full max-w-[220px] sm:max-w-sm">
+              <div
+                class="absolute -inset-1 rounded-3xl bg-gradient-to-tr from-pirate-red via-pirate-gold to-blue-500 opacity-50 blur-lg">
+              </div>
+              <div
+                class="relative rounded-3xl overflow-hidden border-2 border-pirate-gold/40 bg-ocean-900 shadow-2xl aspect-[3/4]">
+                <!-- ضع رابط صورة بوستر ون بيس داخل src في السطر التالي -->
+                <img id="anime-poster" src="ph/one-piece.webp" alt="بوستر أنمي ون بيس - One Piece"
+                  class="w-full h-full object-cover" decoding="async"
+                  onerror="this.onerror=null;this.src='https://placehold.co/600x800/081426/f5c518?text=One+Piece';" />
+                <div
+                  class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ocean-950 via-ocean-950/70 to-transparent p-5">
+                  <div class="flex items-center justify-between">
+                    <div>
+                      <p class="text-xs text-pirate-gold font-bold">الأكثر شهرة في التاريخ</p>
+                      <h3 class="text-lg font-black text-white">طاقم قبعة القش</h3>
+                    </div>
+                    <span class="px-2.5 py-1 rounded-lg bg-pirate-red text-white text-xs font-extrabold">★ 9.0</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- قسم المشغل الداخلي (Internal Video Player) -->
+    <section id="player-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-12">
+      <div class="bg-ocean-900/90 border border-ocean-800 rounded-3xl p-4 sm:p-6 shadow-2xl">
+        <!-- عنوان الحلقة الحالية وأزرار التنقل -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
+          <div class="flex items-center gap-3">
+            <div
+              class="w-11 h-11 rounded-2xl bg-pirate-red/15 border border-pirate-red/40 flex items-center justify-center text-pirate-red shrink-0">
+              <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M8 5v14l11-7z" />
+              </svg>
+            </div>
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <h3 id="current-ep-title" class="text-lg sm:text-2xl font-black text-white">الحلقة 1</h3>
+                <span id="current-ep-status"
+                  class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">
+                  بدون رابط تضمين
+                </span>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-400">ون بيس (One Piece) • المشغل الداخلي داخل الصفحة</p>
+            </div>
+          </div>
+
+          <!-- أزرار الحلقة السابقة والتالية -->
+          <div class="flex items-center gap-2">
+            <button id="btn-prev" type="button"
+              class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-ocean-800 hover:bg-ocean-700 disabled:opacity-40 disabled:cursor-not-allowed text-white text-sm font-bold border border-ocean-700 transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+              </svg>
+              الحلقة السابقة
+            </button>
+            <button id="btn-next" type="button"
+              class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-pirate-gold hover:bg-yellow-400 disabled:opacity-40 disabled:cursor-not-allowed text-ocean-950 text-sm font-extrabold transition">
+              الحلقة التالية
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- حاوية الفيديو المتجاوبة 16:9 -->
+        <div
+          class="relative w-full aspect-video rounded-2xl overflow-hidden bg-ocean-950 border border-ocean-800 shadow-inner">
+          <!-- الـ iframe الخاص بالتضمين -->
+          <iframe id="episode-iframe" class="w-full h-full hidden" src="about:blank" title="مشغل حلقة ون بيس"
+            frameborder="0" sandbox="allow-scripts allow-same-origin allow-presentation"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen>
+          </iframe>
+
+          <!-- عنصر الفيديو المباشر (MP4 / WebM) -->
+          <video id="episode-video" class="w-full h-full hidden bg-black" controls playsinline preload="metadata"></video>
+
+          <!-- رسالة تظهر إذا لم يكن هناك رابط تضمين للحلقة -->
+          <div id="player-placeholder"
+            class="absolute inset-0 flex flex-col items-center justify-center text-center p-3 sm:p-10 overflow-y-auto bg-gradient-to-br from-ocean-950 via-ocean-900 to-ocean-950">
+            <div
+              class="hidden sm:flex w-20 h-20 rounded-3xl bg-ocean-800/80 border border-pirate-gold/30 items-center justify-center mb-4 text-pirate-gold shadow-lg">
+              <svg class="w-9 h-9" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+            <h4 class="text-lg sm:text-xl font-black text-white mb-2">
+              المشغل الداخلي جاهز للحلقة <span id="placeholder-ep-num" class="text-pirate-gold">1</span>
+            </h4>
+            <p id="placeholder-message" class="text-slate-300 text-xs sm:text-base max-w-xl leading-relaxed">
+              لم يتم إضافة رابط التضمين لهذه الحلقة بعد. يمكنك إضافته من داخل الكود في كائن <code
+                class="px-2 py-0.5 rounded bg-ocean-800 text-pirate-gold font-mono text-xs sm:text-sm">episodeLinks</code>
+              للحلقة رقم 1.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- قسم جميع الحلقات (1 إلى 1180) -->
+    <section id="episodes-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
+      <div class="bg-ocean-900/70 border border-ocean-800 rounded-3xl p-4 sm:p-6">
+        <!-- الرأس والبحث -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+          <div>
+            <h3 class="text-2xl font-black text-white flex items-center gap-2.5">
+              <span class="w-2.5 h-7 rounded-full bg-pirate-gold inline-block"></span>
+              قائمة جميع حلقات ون بيس
+            </h3>
+            <p class="text-sm text-slate-400 mt-1">اختر أي حلقة من <span class="text-white font-bold">1</span> إلى <span
+                class="text-white font-bold"><span class="total-ep">1180</span></span> لتشغيلها داخل المشغل أعلاه.</p>
+          </div>
+
+          <!-- شريط البحث السريع برقم الحلقة -->
+          <div class="relative w-full md:w-80">
+            <input id="episode-search" type="text" inputmode="numeric" placeholder="ابحث برقم الحلقة (مثال: 1050)..."
+              class="w-full pr-11 pl-10 py-3 rounded-2xl bg-ocean-950 border border-ocean-700 focus:border-pirate-gold focus:ring-2 focus:ring-pirate-gold/20 text-white placeholder-slate-400 text-sm outline-none transition" />
+            <svg class="w-5 h-5 text-slate-400 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+              fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" />
+            </svg>
+            <button id="clear-search" type="button"
+              class="hidden absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white p-1"
+              aria-label="مسح البحث">
+              ✕
+            </button>
+          </div>
+        </div>
+
+        <!-- تبويبات المجموعات (1-100, 101-200, ... 1101-1180) -->
+        <div id="range-tabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2"></div>
+        <div class="mb-5 pb-2 border-b border-ocean-800">
+          <input id="range-slider" type="range" min="0" max="0" value="0"
+            aria-label="اسحب للتنقل بين مجموعات الحلقات" />
+        </div>
+
+        <!-- دليل الألوان -->
+        <div class="flex flex-wrap items-center gap-4 text-xs text-slate-300 mb-5">
+          <span class="inline-flex items-center gap-1.5">
+            <span class="w-3 h-3 rounded-full bg-pirate-gold"></span> الحلقة المشغّلة حالياً
+          </span>
+          <span class="inline-flex items-center gap-1.5">
+            <span class="w-3 h-3 rounded-full bg-emerald-400"></span> حلقة تحتوي على رابط تضمين
+          </span>
+          <span class="inline-flex items-center gap-1.5">
+            <span class="w-3 h-3 rounded-full bg-ocean-700 border border-slate-500"></span> بانتظار إضافة الرابط
+          </span>
+        </div>
+
+        <!-- شبكة الحلقات -->
+        <div id="episodes-grid"
+          class="grid grid-cols-4 sm:grid-cols-5 md:grid-cols-5 lg:grid-cols-8 xl:grid-cols-10 gap-2.5"></div>
+
+        <!-- رسالة في حال عدم وجود نتائج بحث -->
+        <div id="no-results" class="hidden text-center py-12">
+          <p class="text-slate-300 font-bold text-lg">لا توجد حلقة تطابق البحث!</p>
+          <p class="text-slate-500 text-sm mt-1">أدخل رقماً بين 1 و <span class="total-ep">1180</span>.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- الفوتر -->
+  <footer class="border-t border-ocean-800/80 bg-ocean-950/90 py-6 text-center text-xs sm:text-sm text-slate-400">
+    <div class="max-w-7xl mx-auto px-4">
+      صفحة أنمي <span class="text-pirate-gold font-bold">ون بيس (One Piece)</span> • تم تصميم هذه الموقع من <span
+        class="text-pirate-gold font-bold">جسار الربيع</span> بسبب الطلب على انمي one piece.
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- 2) منطق الصفحة وتوليد الحلقات والمشغل الداخلي                        -->
+  <!-- ===================================================================== -->
+  <script>
+    (function () {
+      const RANGE_SIZE = 100;
+      let currentEpisode = 1;
+      let currentRangeIndex = 0;
+      let searchQuery = '';
+
+      // عناصر DOM
+      const iframeEl = document.getElementById('episode-iframe');
+      const videoEl = document.getElementById('episode-video');
+      const placeholderEl = document.getElementById('player-placeholder');
+      const placeholderEpNumEl = document.getElementById('placeholder-ep-num');
+      const placeholderMsgEl = document.getElementById('placeholder-message');
+      const currentEpTitleEl = document.getElementById('current-ep-title');
+      const currentEpStatusEl = document.getElementById('current-ep-status');
+      const btnPrev = document.getElementById('btn-prev');
+      const btnNext = document.getElementById('btn-next');
+      const rangeTabsEl = document.getElementById('range-tabs');
+      const rangeSlider = document.getElementById('range-slider');
+      const episodesGridEl = document.getElementById('episodes-grid');
+      const searchInput = document.getElementById('episode-search');
+      const clearSearchBtn = document.getElementById('clear-search');
+      const noResultsEl = document.getElementById('no-results');
+      const statTotalEl = document.getElementById('stat-total');
+      const statLinkedEl = document.getElementById('stat-linked');
+
+      // التحقق إذا كانت الحلقة لها رابط تضمين غير فارغ
+      function getEpisodeLink(epNum) {
+        const raw = episodeLinks[epNum];
+        return typeof raw === 'string' ? raw.trim() : '';
+      }
+
+      // حساب عدد الروابط المضافة
+      function updateStats() {
+        statTotalEl.textContent = TOTAL_EPISODES;
+        // تحديث رقم الحلقات في كل نصوص الصفحة
+        document.querySelectorAll('.total-ep').forEach((el) => { el.textContent = TOTAL_EPISODES; });
+        let linkedCount = 0;
+        for (let i = 1; i <= TOTAL_EPISODES; i++) {
+          if (getEpisodeLink(i)) linkedCount++;
+        }
+        statLinkedEl.textContent = linkedCount;
+      }
+
+      // توليد تبويبات المجموعات (1-100، 101-200، ...)
+      function renderRangeTabs() {
+        const totalRanges = Math.ceil(TOTAL_EPISODES / RANGE_SIZE);
+        const fragment = document.createDocumentFragment();
+
+        for (let r = 0; r < totalRanges; r++) {
+          const start = r * RANGE_SIZE + 1;
+          const end = Math.min((r + 1) * RANGE_SIZE, TOTAL_EPISODES);
+          const isActive = !searchQuery && r === currentRangeIndex;
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.textContent = `${start} - ${end}`;
+          btn.className = isActive
+            ? 'shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-pirate-gold text-ocean-950 shadow-md shadow-pirate-gold/20 transition'
+            : 'shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-ocean-950 text-slate-300 border border-ocean-800 hover:border-pirate-gold/50 hover:text-white transition';
+
+          btn.addEventListener('click', () => {
+            searchQuery = '';
+            searchInput.value = '';
+            clearSearchBtn.classList.add('hidden');
+            currentRangeIndex = r;
+            renderRangeTabs();
+            renderEpisodesGrid();
+          });
+
+          fragment.appendChild(btn);
+        }
+
+        const previousScroll = rangeTabsEl.scrollLeft;
+        rangeTabsEl.innerHTML = '';
+        rangeTabsEl.appendChild(fragment);
+        rangeTabsEl.scrollLeft = previousScroll;
+        if (!searchQuery) showActiveTab();
+        syncSlider();
+      }
+
+      // إظهار المجموعة المختارة داخل الشريط دون تحريك الصفحة
+      function showActiveTab() {
+        const tab = rangeTabsEl.children[currentRangeIndex];
+        if (!tab) return;
+        const box = rangeTabsEl.getBoundingClientRect();
+        const item = tab.getBoundingClientRect();
+        if (item.left < box.left) rangeTabsEl.scrollLeft += item.left - box.left;
+        else if (item.right > box.right) rangeTabsEl.scrollLeft += item.right - box.right;
+      }
+
+      // مزامنة شريط السحب مع التبويبات (في RTL تكون scrollLeft سالبة)
+      function syncSlider() {
+        const max = Math.max(0, rangeTabsEl.scrollWidth - rangeTabsEl.clientWidth);
+        rangeSlider.max = max;
+        rangeSlider.value = Math.abs(rangeTabsEl.scrollLeft);
+        rangeSlider.parentElement.classList.toggle('hidden', max === 0);
+      }
+
+      rangeSlider.addEventListener('input', () => {
+        rangeTabsEl.scrollLeft = -Number(rangeSlider.value);
+      });
+      rangeTabsEl.addEventListener('scroll', () => {
+        rangeSlider.value = Math.abs(rangeTabsEl.scrollLeft);
+      }, { passive: true });
+      window.addEventListener('resize', syncSlider);
+      window.addEventListener('load', syncSlider);
+
+      // توليد أزرار الحلقات داخل الشبكة
+      function renderEpisodesGrid() {
+        const fragment = document.createDocumentFragment();
+        let episodesToShow = [];
+
+        if (searchQuery) {
+          for (let i = 1; i <= TOTAL_EPISODES; i++) {
+            if (String(i).includes(searchQuery)) {
+              episodesToShow.push(i);
+            }
+          }
+        } else {
+          const start = currentRangeIndex * RANGE_SIZE + 1;
+          const end = Math.min((currentRangeIndex + 1) * RANGE_SIZE, TOTAL_EPISODES);
+          for (let i = start; i <= end; i++) {
+            episodesToShow.push(i);
+          }
+        }
+
+        if (episodesToShow.length === 0) {
+          episodesGridEl.innerHTML = '';
+          noResultsEl.classList.remove('hidden');
+          return;
+        }
+
+        noResultsEl.classList.add('hidden');
+
+        episodesToShow.forEach((epNum) => {
+          const isCurrent = epNum === currentEpisode;
+          const hasLink = Boolean(getEpisodeLink(epNum));
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.dataset.ep = epNum;
+
+          let classes = 'episode-card relative flex flex-col items-center justify-center rounded-2xl px-1 py-2.5 sm:px-2 sm:py-3 border text-center cursor-pointer ';
+          if (isCurrent) {
+            classes += 'bg-pirate-gold text-ocean-950 border-pirate-gold shadow-lg shadow-pirate-gold/25 font-black';
+          } else if (hasLink) {
+            classes += 'bg-ocean-800/90 text-white border-emerald-500/50 hover:border-emerald-400 font-bold';
+          } else {
+            classes += 'bg-ocean-950/90 text-slate-200 border-ocean-800 hover:border-pirate-gold/60 hover:bg-ocean-800/70 font-bold';
+          }
+          btn.className = classes;
+
+          const badgeHtml = hasLink
+            ? `<span class="absolute top-1.5 left-1.5 w-2 h-2 rounded-full ${isCurrent ? 'bg-ocean-950' : 'bg-emerald-400'}" title="يوجد رابط تضمين"></span>`
+            : '';
+
+          btn.innerHTML = `
+            ${badgeHtml}
+            <span class="text-[11px] ${isCurrent ? 'text-ocean-900' : 'text-slate-400'} font-semibold">الحلقة</span>
+            <span class="text-base sm:text-lg leading-tight">${epNum}</span>
+          `;
+
+          btn.addEventListener('click', () => {
+            selectEpisode(epNum, true);
+          });
+
+          fragment.appendChild(btn);
+        });
+
+        episodesGridEl.innerHTML = '';
+        episodesGridEl.appendChild(fragment);
+      }
+
+      // إيقاف الفيديو المباشر وتفريغه وإخفاؤه
+      function resetVideo() {
+        videoEl.pause();
+        videoEl.removeAttribute('src');
+        videoEl.load();
+        videoEl.classList.add('hidden');
+      }
+
+      // اختيار حلقة وتشغيلها في المشغل الداخلي
+      function selectEpisode(epNum, shouldScroll = false) {
+        if (epNum < 1 || epNum > TOTAL_EPISODES) return;
+        currentEpisode = epNum;
+
+        // تحديث تبويب المجموعة تلقائياً إذا لم يكن هناك بحث
+        const targetRange = Math.floor((epNum - 1) / RANGE_SIZE);
+        if (!searchQuery && targetRange !== currentRangeIndex) {
+          currentRangeIndex = targetRange;
+          renderRangeTabs();
+        }
+
+        const link = getEpisodeLink(epNum);
+
+        // تحديث العنوان وحالة الحلقة
+        currentEpTitleEl.textContent = `الحلقة ${epNum}`;
+        if (link) {
+          currentEpStatusEl.textContent = 'متاحة للتشغيل';
+          currentEpStatusEl.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30';
+
+          // اختيار المشغل حسب نوع الرابط وإخفاء الرسالة
+          const isDirectVideo = /\.(mp4|webm|ogg)(\?|#|$)/i.test(link);
+          if (isDirectVideo) {
+            iframeEl.src = 'about:blank';
+            iframeEl.classList.add('hidden');
+            videoEl.src = link;
+            videoEl.classList.remove('hidden');
+          } else {
+            resetVideo();
+            iframeEl.src = link;
+            iframeEl.classList.remove('hidden');
+          }
+          placeholderEl.classList.add('hidden');
+        } else {
+          currentEpStatusEl.textContent = 'بدون رابط تضمين';
+          currentEpStatusEl.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30';
+
+          // تفريغ الـ iframe وإظهار رسالة التوضيح العربية
+          iframeEl.src = 'about:blank';
+          iframeEl.classList.add('hidden');
+          resetVideo();
+          placeholderEl.classList.remove('hidden');
+          placeholderEpNumEl.textContent = epNum;
+          placeholderMsgEl.innerHTML = `لم يتم إضافة رابط التضمين لهذه الحلقة بعد. يمكنك إضافته من داخل الكود في كائن <code class="px-2 py-0.5 rounded bg-ocean-800 text-pirate-gold font-mono text-xs sm:text-sm">episodeLinks</code> للحلقة رقم <strong class="text-white">${epNum}</strong>.`;
+        }
+
+        // تحديث أزرار السابق / التالي
+        btnPrev.disabled = currentEpisode <= 1;
+        btnNext.disabled = currentEpisode >= TOTAL_EPISODES;
+
+        renderEpisodesGrid();
+
+        if (shouldScroll) {
+          document.getElementById('player-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+
+      // أحداث أزرار السابق والتالي
+      btnPrev.addEventListener('click', () => selectEpisode(currentEpisode - 1, false));
+      btnNext.addEventListener('click', () => selectEpisode(currentEpisode + 1, false));
+
+      // أحداث البحث السريع
+      searchInput.addEventListener('input', (e) => {
+        searchQuery = e.target.value.replace(/[^\d]/g, '').trim();
+        e.target.value = searchQuery;
+        clearSearchBtn.classList.toggle('hidden', !searchQuery);
+        renderRangeTabs();
+        renderEpisodesGrid();
+      });
+
+      clearSearchBtn.addEventListener('click', () => {
+        searchQuery = '';
+        searchInput.value = '';
+        clearSearchBtn.classList.add('hidden');
+        renderRangeTabs();
+        renderEpisodesGrid();
+      });
+
+      // التهيئة عند فتح الصفحة
+      updateStats();
+      renderRangeTabs();
+      selectEpisode(1, false);
+    })();
+  </script>
+</body>
+
+</html>
