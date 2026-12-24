@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>أفلام ون بيس - One Piece Movies</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Cairo -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            cairo: ['Cairo', 'sans-serif'],
+          },
+          colors: {
+            ocean: {
+              950: '#040a14',
+              900: '#081426',
+              800: '#0e2240',
+              700: '#163461',
+            },
+            pirate: {
+              gold: '#f5c518',
+              red: '#e63946',
+              amber: '#ff9f1c',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: #040a14;
+      color: #f1f5f9;
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(22, 52, 97, 0.35) 0%, transparent 45%),
+        radial-gradient(circle at 85% 30%, rgba(230, 57, 70, 0.12) 0%, transparent 40%),
+        radial-gradient(circle at 50% 90%, rgba(245, 197, 24, 0.08) 0%, transparent 45%);
+      background-attachment: fixed;
+    }
+
+    /* شريط التمرير المخصص */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #081426;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #1e3a6d;
+      border-radius: 9999px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: #f5c518;
+    }
+
+    .episode-card {
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+    }
+
+    .episode-card:hover {
+      transform: translateY(-2px);
+    }
+
+    /* إخفاء شريط التمرير الأفقي للتبويبات مع بقاء السحب متاحاً */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* شريط السحب أسفل تبويبات الحلقات */
+    #range-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 32px;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    #range-slider::-webkit-slider-runnable-track {
+      height: 8px;
+      border-radius: 9999px;
+      background: #163461;
+    }
+
+    #range-slider::-moz-range-track {
+      height: 8px;
+      border-radius: 9999px;
+      background: #163461;
+    }
+
+    #range-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 56px;
+      height: 22px;
+      margin-top: -7px;
+      border: 0;
+      border-radius: 9999px;
+      background: #f5c518;
+    }
+
+    #range-slider::-moz-range-thumb {
+      width: 56px;
+      height: 22px;
+      border: 0;
+      border-radius: 9999px;
+      background: #f5c518;
+    }
+
+    button,
+    a {
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .server-btn {
+      padding: 0.5rem 1.25rem;
+      border-radius: 0.75rem;
+      border: 1px solid #163461;
+      background: #0e2240;
+      color: #fff;
+      font-size: 0.875rem;
+      font-weight: 800;
+    }
+
+    .server-btn[aria-pressed="true"] {
+      background: #f5c518;
+      border-color: #f5c518;
+      color: #040a14;
+    }
+
+    .server-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .movie-card { background: #081426; border-color: #0e2240; }
+    .movie-card[aria-current="true"] { background: #163461; border-color: #f5c518; }
+
+    #player-section,
+    #episodes-section,
+    #movies-section {
+      scroll-margin-top: 4rem;
+    }
+
+    /* تحسينات الهاتف: إيقاف التأثيرات الثقيلة */
+    @media (max-width: 640px) {
+      body {
+        background-attachment: scroll;
+      }
+
+      header {
+        -webkit-backdrop-filter: none !important;
+        backdrop-filter: none !important;
+        background-color: #040a14 !important;
+      }
+
+      .blur-3xl,
+      .blur-lg {
+        display: none;
+      }
+
+      #episode-search {
+        font-size: 16px;
+      }
+
+      /* يمنع تكبير الشاشة التلقائي في iOS */
+    }
+
+    @media (hover: none) {
+      .episode-card:hover {
+        transform: none;
+      }
+
+      .episode-card:active {
+        transform: scale(0.96);
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-pirate-gold selection:text-ocean-950">
+
+  <header class="sticky top-0 z-40 bg-ocean-950/85 backdrop-blur-md border-b border-ocean-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <h1 class="text-lg sm:text-xl font-black text-white">أفلام <span class="text-pirate-gold">One Piece</span></h1>
+      <a href="index.html" class="px-4 py-2 rounded-xl text-sm font-bold bg-pirate-red hover:bg-red-600 text-white transition">الحلقات</a>
+    </div>
+  </header>
+
+  <main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-8">
+    <section id="player-section" class="bg-ocean-900/90 border border-ocean-800 rounded-3xl p-4 sm:p-6 shadow-2xl">
+      <h2 id="movie-title" class="text-lg sm:text-2xl font-black text-white"></h2>
+      <p id="movie-sub" class="text-sm text-slate-400 mb-4"></p>
+
+      <div class="flex flex-wrap items-center gap-2 mb-3" role="group" aria-label="اختيار السيرفر">
+        <span class="text-sm font-bold text-slate-300">اختر السيرفر:</span>
+        <button type="button" data-server="1" class="server-btn">السيرفر 1</button>
+        <button type="button" data-server="2" class="server-btn">السيرفر 2</button>
+      </div>
+
+      <div class="relative w-full aspect-video rounded-2xl overflow-hidden bg-ocean-950 border border-ocean-800">
+        <iframe id="movie-iframe" class="w-full h-full hidden" title="مشغل أفلام ون بيس"
+          sandbox="allow-scripts allow-same-origin allow-presentation"
+          allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+        <video id="movie-video" class="w-full h-full hidden bg-black" controls playsinline preload="metadata"></video>
+        <div id="placeholder" class="absolute inset-0 flex items-center justify-center text-center p-4">
+          <p class="text-slate-300 font-bold">لم تتم إضافة رابط لهذا الفيلم بعد.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="movies-section">
+      <h3 class="text-2xl font-black text-white mb-4">قائمة الأفلام</h3>
+      <div id="movies-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3"></div>
+    </section>
+  </main>
+
+  <footer class="border-t border-ocean-800/80 bg-ocean-950/90 py-6 text-center text-xs sm:text-sm text-slate-400">
+    تم تصميم هذه الموقع من <span class="text-pirate-gold font-bold">جسار الربيع</span>
+  </footer>
+
+  <script>
+    // روابط الأفلام: ضع الرابط بين علامتي التنصيص في server1 و server2
+    const movies = [
+      { name: "One Piece Movie 1: One Piece", year: 2000, image: "ph/1.jpg", server1: "https://mega.nz/embed/acVwGIpZ#HttXHlqz84yCVvknbS32b2To5BiInXNCjOnO8MsVmFI", server2: "https://videa.hu/player?v=vNbYUugWf6AOKpb2" },
+      { name: "One Piece Movie 2: Nejimaki-jima no Daibouken", year: 2001, image: "ph/2.jpg", server1: "https://mega.nz/embed/eMUxQQ6B#eQ553VZXmByafDTgjudeM_p0s1W6JjRyo2hy-wr_YFU", server2: "https://videa.hu/player?v=kLgxWfqi7EbKfHSr" },
+      { name: "One Piece Movie 3: Chinjuu-jima no Chopper Oukoku", year: 2002, image: "ph/3.jpg", server1: "https://mega.nz/embed/mJhS2LoI#0qURJxIaC7dcHbTRqAe-jj04lVw3cWhHJQ-5re2HCis", server2: "https://videa.hu/player?v=1vgglUYwSS5RV8Pu" },
+      { name: "One Piece Movie 4: Dead End no Bouken", year: 2003, image: "ph/4.jpg", server1: "https://mega.nz/embed/PMR0iKxY#R98dpiqduWxn_vxEoLKec3R2ebVsQOKgekTLGx9IWFk", server2: "https://videa.hu/player?v=gwMuC98VZMrsoZmx" },
+      { name: "One Piece Movie 5: Norowareta Seiken", year: 2004, image: "ph/5.jpg", server1: "https://mega.nz/embed/rdglkYga#aipDNNOmymYlri51S2xPXGnV4y32nEV_fVFqcykjxlo", server2: "https://videa.hu/player?v=VxRetEgPaIKMGsBU" },
+      { name: "One Piece Movie 6: Omatsuri Danshaku to Himitsu no Shima", year: 2005, image: "ph/6.jpg", server1: "https://mega.nz/embed/zZUCWYQL#_dczo13cV86Nz21yLWB_4pz7CXlJwqbulyPbkGcsh-0", server2: "https://videa.hu/player?v=EDUwDVCTRrpXWkOs" },
+      { name: "One Piece Movie 7: Karakuri-jou no Mecha Kyohei", year: 2006, image: "ph/7.jpg", server1: "https://mega.nz/embed/iBVgEQxY#ASlPrH0IPC9YzlEo8VGBcQPh3O78JFIuK5Mki2hURxU", server2: "https://videa.hu/player?v=Az6AdOJS0QDHZ1VT" },
+      { name: "One Piece Movie 8: Episode of Alabasta - Sabaku no Oujo to Kaizoku-tachi", year: 2007, image: "ph/8.jpg", server1: "https://mega.nz/embed/HEVHyKBJ#ZlztBTXEbqEX0NYzakPUhTl5GkjcRdEXKrotjek4Kkg", server2: "https://videa.hu/player?v=3KGCtlUYXVLanaSk" },
+      { name: "One Piece Movie 9: Episode of Chopper Plus - Fuyu ni Saku, Kiseki no Sakura", year: 2008, image: "ph/9.jpg", server1: "https://mega.nz/embed/7QcmBboZ#kPLoVUooZH2j93bp3oF7uyc48iByNPB9jyxxyOe8L-4", server2: "https://videa.hu/player?v=PqDQikNI8NXRMb3e" },
+      { name: "One Piece Movie 10: Strong World", year: 2009, image: "ph/10.jpg", server1: "https://mega.nz/embed/eEoEkCKS#SC-OxfunVDUAAgch6x0-ss-qdAdhxDZsdQ_b_kzA1C4", server2: "https://videa.hu/player?v=7T5a5K9jUP78BrAw" },
+      { name: "One Piece Movie 11: 3D - Mugiwara Chase", year: 2011, image: "ph/11.jpg", server1: "https://mega.nz/embed/qA4SjDYB#Bt_vjoe6wOe48FTP6Vu3SeCsZRuPIeIFYwPvwjKL92s", server2: "https://videa.hu/player?v=24OGbD68H7gWg3ds" },
+      { name: "One Piece Movie 12: Film Z", year: 2012, image: "ph/12.jpg", server1: "https://mega.nz/embed/TRgjzbhT#Uy-SmKSaREK9fddriOgJ269bu7fYTcnTNMEiytcA3eU", server2: "https://videa.hu/player?v=qdP3B70c0dmWodA7" },
+      { name: "One Piece Movie 13: Film Gold", year: 2016, image: "ph/13.jpg", server1: "https://mega.nz/embed/iYoXjSrS#fG1qtGicCqkcltNMAMBt-3MOfWRu8iXuRTPu3UPEWYU", server2: "https://videa.hu/player?v=dH7ChCJVgAKbU1Ch" },
+      { name: "One Piece Movie 14: Stampede", year: 2019, image: "ph/14.jpg", server1: "https://mega.nz/embed/eQ8j0LSR#w2MRk5nM4AjhxXN3b5_0CmF_O9ZXRO0Iaw2AeKeq0Mw", server2: "https://videa.hu/player?v=eqXm70YWk6K0neUy" },
+      { name: "One Piece Movie 15: Film Red", year: 2022, image: "ph/15.jpg", server1: "https://mega.nz/embed/GF4V2BBQ#Nllv3LVL5WzzWLaOgE7lGEt14ttwQMexiueKXhfUFK0", server2: "https://videa.hu/player?v=6PkJuzDl2oT6X5eT" },
+    ];
+
+    (function () {
+      let current = 0;
+      let preferred = 1;
+      const $ = (id) => document.getElementById(id);
+      const iframe = $('movie-iframe');
+      const video = $('movie-video');
+      const grid = $('movies-grid');
+      const serverBtns = document.querySelectorAll('.server-btn');
+
+      const linkOf = (i, server) => (movies[i]['server' + server] || '').trim();
+      const activeServer = () => {
+        const other = preferred === 1 ? 2 : 1;
+        return !linkOf(current, preferred) && linkOf(current, other) ? other : preferred;
+      };
+
+      function render() {
+        const movie = movies[current];
+        const server = activeServer();
+        const link = linkOf(current, server);
+        $('movie-title').textContent = movie.name;
+        $('movie-title').dir = 'auto';
+        $('movie-sub').textContent = movie.year;
+
+        serverBtns.forEach((btn) => {
+          const n = Number(btn.dataset.server);
+          btn.disabled = !linkOf(current, n);
+          btn.setAttribute('aria-pressed', String(!btn.disabled && n === server));
+        });
+
+        const direct = /\.(mp4|webm|ogg)(\?|#|$)/i.test(link);
+        video.pause();
+        video.removeAttribute('src');
+        video.load();
+        video.classList.toggle('hidden', !direct);
+        iframe.classList.toggle('hidden', !link || direct);
+        iframe.src = link && !direct ? link : 'about:blank';
+        if (direct) video.src = link;
+        $('placeholder').classList.toggle('hidden', Boolean(link));
+
+        [...grid.children].forEach((card, i) => card.setAttribute('aria-current', String(i === current)));
+      }
+
+      movies.forEach((movie, i) => {
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'movie-card episode-card rounded-2xl p-2 border text-center';
+        card.innerHTML = `
+          <span class="relative flex items-center justify-center aspect-[2/3] rounded-xl overflow-hidden bg-ocean-950">
+            <span class="text-4xl font-black text-pirate-gold">${i + 1}</span>
+            <img src="${movie.image}" alt="${movie.name}" loading="lazy" decoding="async"
+              class="absolute inset-0 w-full h-full object-cover" onerror="this.remove()">
+          </span>
+          <span class="block text-sm font-extrabold text-white mt-2" dir="ltr">${movie.name}</span>
+          <span class="block text-xs text-slate-400 mt-1">${movie.year}</span>`;
+        card.addEventListener('click', () => {
+          current = i;
+          render();
+          $('player-section').scrollIntoView({ behavior: 'smooth' });
+        });
+        grid.appendChild(card);
+      });
+
+      serverBtns.forEach((btn) => btn.addEventListener('click', () => {
+        const n = Number(btn.dataset.server);
+        if (n === activeServer()) return;
+        preferred = n;
+        render();
+      }));
+
+      render();
+    })();
+  </script>
+</body>
+
+</html>
