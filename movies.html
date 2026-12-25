@@ -217,6 +217,7 @@
         <span class="text-sm font-bold text-slate-300">اختر السيرفر:</span>
         <button type="button" data-server="1" class="server-btn">السيرفر 1</button>
         <button type="button" data-server="2" class="server-btn">السيرفر 2</button>
+        <button type="button" data-server="3" class="server-btn">السيرفر 3</button>
       </div>
 
       <div class="relative w-full aspect-video rounded-2xl overflow-hidden bg-ocean-950 border border-ocean-800">
@@ -241,23 +242,23 @@
   </footer>
 
   <script>
-    // روابط الأفلام: ضع الرابط بين علامتي التنصيص في server1 و server2
+    // روابط الأفلام: ضع الرابط بين علامتي التنصيص في server1 و server2 و server3
     const movies = [
-      { name: "One Piece Movie 1: One Piece", year: 2000, image: "ph/1.jpg", server1: "https://mega.nz/embed/acVwGIpZ#HttXHlqz84yCVvknbS32b2To5BiInXNCjOnO8MsVmFI", server2: "https://videa.hu/player?v=vNbYUugWf6AOKpb2" },
-      { name: "One Piece Movie 2: Nejimaki-jima no Daibouken", year: 2001, image: "ph/2.jpg", server1: "https://mega.nz/embed/eMUxQQ6B#eQ553VZXmByafDTgjudeM_p0s1W6JjRyo2hy-wr_YFU", server2: "https://videa.hu/player?v=kLgxWfqi7EbKfHSr" },
-      { name: "One Piece Movie 3: Chinjuu-jima no Chopper Oukoku", year: 2002, image: "ph/3.jpg", server1: "https://mega.nz/embed/mJhS2LoI#0qURJxIaC7dcHbTRqAe-jj04lVw3cWhHJQ-5re2HCis", server2: "https://videa.hu/player?v=1vgglUYwSS5RV8Pu" },
-      { name: "One Piece Movie 4: Dead End no Bouken", year: 2003, image: "ph/4.jpg", server1: "https://mega.nz/embed/PMR0iKxY#R98dpiqduWxn_vxEoLKec3R2ebVsQOKgekTLGx9IWFk", server2: "https://videa.hu/player?v=gwMuC98VZMrsoZmx" },
-      { name: "One Piece Movie 5: Norowareta Seiken", year: 2004, image: "ph/5.jpg", server1: "https://mega.nz/embed/rdglkYga#aipDNNOmymYlri51S2xPXGnV4y32nEV_fVFqcykjxlo", server2: "https://videa.hu/player?v=VxRetEgPaIKMGsBU" },
-      { name: "One Piece Movie 6: Omatsuri Danshaku to Himitsu no Shima", year: 2005, image: "ph/6.jpg", server1: "https://mega.nz/embed/zZUCWYQL#_dczo13cV86Nz21yLWB_4pz7CXlJwqbulyPbkGcsh-0", server2: "https://videa.hu/player?v=EDUwDVCTRrpXWkOs" },
-      { name: "One Piece Movie 7: Karakuri-jou no Mecha Kyohei", year: 2006, image: "ph/7.jpg", server1: "https://mega.nz/embed/iBVgEQxY#ASlPrH0IPC9YzlEo8VGBcQPh3O78JFIuK5Mki2hURxU", server2: "https://videa.hu/player?v=Az6AdOJS0QDHZ1VT" },
-      { name: "One Piece Movie 8: Episode of Alabasta - Sabaku no Oujo to Kaizoku-tachi", year: 2007, image: "ph/8.jpg", server1: "https://mega.nz/embed/HEVHyKBJ#ZlztBTXEbqEX0NYzakPUhTl5GkjcRdEXKrotjek4Kkg", server2: "https://videa.hu/player?v=3KGCtlUYXVLanaSk" },
-      { name: "One Piece Movie 9: Episode of Chopper Plus - Fuyu ni Saku, Kiseki no Sakura", year: 2008, image: "ph/9.jpg", server1: "https://mega.nz/embed/7QcmBboZ#kPLoVUooZH2j93bp3oF7uyc48iByNPB9jyxxyOe8L-4", server2: "https://videa.hu/player?v=PqDQikNI8NXRMb3e" },
-      { name: "One Piece Movie 10: Strong World", year: 2009, image: "ph/10.jpg", server1: "https://mega.nz/embed/eEoEkCKS#SC-OxfunVDUAAgch6x0-ss-qdAdhxDZsdQ_b_kzA1C4", server2: "https://videa.hu/player?v=7T5a5K9jUP78BrAw" },
-      { name: "One Piece Movie 11: 3D - Mugiwara Chase", year: 2011, image: "ph/11.jpg", server1: "https://mega.nz/embed/qA4SjDYB#Bt_vjoe6wOe48FTP6Vu3SeCsZRuPIeIFYwPvwjKL92s", server2: "https://videa.hu/player?v=24OGbD68H7gWg3ds" },
-      { name: "One Piece Movie 12: Film Z", year: 2012, image: "ph/12.jpg", server1: "https://mega.nz/embed/TRgjzbhT#Uy-SmKSaREK9fddriOgJ269bu7fYTcnTNMEiytcA3eU", server2: "https://videa.hu/player?v=qdP3B70c0dmWodA7" },
-      { name: "One Piece Movie 13: Film Gold", year: 2016, image: "ph/13.jpg", server1: "https://mega.nz/embed/iYoXjSrS#fG1qtGicCqkcltNMAMBt-3MOfWRu8iXuRTPu3UPEWYU", server2: "https://videa.hu/player?v=dH7ChCJVgAKbU1Ch" },
-      { name: "One Piece Movie 14: Stampede", year: 2019, image: "ph/14.jpg", server1: "https://mega.nz/embed/eQ8j0LSR#w2MRk5nM4AjhxXN3b5_0CmF_O9ZXRO0Iaw2AeKeq0Mw", server2: "https://videa.hu/player?v=eqXm70YWk6K0neUy" },
-      { name: "One Piece Movie 15: Film Red", year: 2022, image: "ph/15.jpg", server1: "https://mega.nz/embed/GF4V2BBQ#Nllv3LVL5WzzWLaOgE7lGEt14ttwQMexiueKXhfUFK0", server2: "https://videa.hu/player?v=6PkJuzDl2oT6X5eT" },
+      { name: "One Piece Movie 1: One Piece", year: 2000, image: "ph/1.jpg", server1: "https://mega.nz/embed/acVwGIpZ#HttXHlqz84yCVvknbS32b2To5BiInXNCjOnO8MsVmFI", server2: "https://videa.hu/player?v=vNbYUugWf6AOKpb2", server3: "https://liiivideo.com/embed-aq1181zinlkn.html?q=h" },
+      { name: "One Piece Movie 2: Nejimaki-jima no Daibouken", year: 2001, image: "ph/2.jpg", server1: "https://mega.nz/embed/eMUxQQ6B#eQ553VZXmByafDTgjudeM_p0s1W6JjRyo2hy-wr_YFU", server2: "https://videa.hu/player?v=kLgxWfqi7EbKfHSr", server3: "https://liiivideo.com/embed-l984m6io6485.html?q=h" },
+      { name: "One Piece Movie 3: Chinjuu-jima no Chopper Oukoku", year: 2002, image: "ph/3.jpg", server1: "https://mega.nz/embed/mJhS2LoI#0qURJxIaC7dcHbTRqAe-jj04lVw3cWhHJQ-5re2HCis", server2: "https://videa.hu/player?v=1vgglUYwSS5RV8Pu", server3: "https://liiivideo.com/embed-orz97z2rho4j.html?q=h" },
+      { name: "One Piece Movie 4: Dead End no Bouken", year: 2003, image: "ph/4.jpg", server1: "https://mega.nz/embed/PMR0iKxY#R98dpiqduWxn_vxEoLKec3R2ebVsQOKgekTLGx9IWFk", server2: "https://videa.hu/player?v=gwMuC98VZMrsoZmx", server3: "https://liiivideo.com/embed-ie4nzygs1aps.html?q=h" },
+      { name: "One Piece Movie 5: Norowareta Seiken", year: 2004, image: "ph/5.jpg", server1: "https://mega.nz/embed/rdglkYga#aipDNNOmymYlri51S2xPXGnV4y32nEV_fVFqcykjxlo", server2: "https://videa.hu/player?v=VxRetEgPaIKMGsBU", server3: "https://liiivideo.com/embed-a05p89hc9d3d.html?q=h" },
+      { name: "One Piece Movie 6: Omatsuri Danshaku to Himitsu no Shima", year: 2005, image: "ph/6.jpg", server1: "https://mega.nz/embed/zZUCWYQL#_dczo13cV86Nz21yLWB_4pz7CXlJwqbulyPbkGcsh-0", server2: "https://videa.hu/player?v=EDUwDVCTRrpXWkOs", server3: "https://liiivideo.com/embed-stf8tshbsjvc.html?q=h" },
+      { name: "One Piece Movie 7: Karakuri-jou no Mecha Kyohei", year: 2006, image: "ph/7.jpg", server1: "https://mega.nz/embed/iBVgEQxY#ASlPrH0IPC9YzlEo8VGBcQPh3O78JFIuK5Mki2hURxU", server2: "https://videa.hu/player?v=Az6AdOJS0QDHZ1VT", server3: "https://liiivideo.com/embed-glhilpi44tdu.html?q=h" },
+      { name: "One Piece Movie 8: Episode of Alabasta - Sabaku no Oujo to Kaizoku-tachi", year: 2007, image: "ph/8.jpg", server1: "https://mega.nz/embed/HEVHyKBJ#ZlztBTXEbqEX0NYzakPUhTl5GkjcRdEXKrotjek4Kkg", server2: "https://videa.hu/player?v=3KGCtlUYXVLanaSk", server3: "https://liiivideo.com/embed-ukvhhb1fb9qq.html?q=h" },
+      { name: "One Piece Movie 9: Episode of Chopper Plus - Fuyu ni Saku, Kiseki no Sakura", year: 2008, image: "ph/9.jpg", server1: "https://mega.nz/embed/7QcmBboZ#kPLoVUooZH2j93bp3oF7uyc48iByNPB9jyxxyOe8L-4", server2: "https://videa.hu/player?v=PqDQikNI8NXRMb3e", server3: "https://liiivideo.com/embed-lpk98hqukhjm.html?q=h" },
+      { name: "One Piece Movie 10: Strong World", year: 2009, image: "ph/10.jpg", server1: "https://mega.nz/embed/eEoEkCKS#SC-OxfunVDUAAgch6x0-ss-qdAdhxDZsdQ_b_kzA1C4", server2: "https://videa.hu/player?v=7T5a5K9jUP78BrAw", server3: "https://liiivideo.com/embed-z11pjgrzs3b6.html?q=h" },
+      { name: "One Piece Movie 11: 3D - Mugiwara Chase", year: 2011, image: "ph/11.jpg", server1: "https://mega.nz/embed/qA4SjDYB#Bt_vjoe6wOe48FTP6Vu3SeCsZRuPIeIFYwPvwjKL92s", server2: "https://videa.hu/player?v=24OGbD68H7gWg3ds", server3: "https://liiivideo.com/embed-wn3bj197arqr.html?q=h" },
+      { name: "One Piece Movie 12: Film Z", year: 2012, image: "ph/12.jpg", server1: "https://mega.nz/embed/TRgjzbhT#Uy-SmKSaREK9fddriOgJ269bu7fYTcnTNMEiytcA3eU", server2: "https://videa.hu/player?v=qdP3B70c0dmWodA7", server3: "https://liiivideo.com/embed-98atfa1pkp5c.html?q=h" },
+      { name: "One Piece Movie 13: Film Gold", year: 2016, image: "ph/13.jpg", server1: "https://mega.nz/embed/iYoXjSrS#fG1qtGicCqkcltNMAMBt-3MOfWRu8iXuRTPu3UPEWYU", server2: "https://videa.hu/player?v=dH7ChCJVgAKbU1Ch", server3: "https://liiivideo.com/embed-edwq2zo5a6wm.html?q=h" },
+      { name: "One Piece Movie 14: Stampede", year: 2019, image: "ph/14.jpg", server1: "https://mega.nz/embed/eQ8j0LSR#w2MRk5nM4AjhxXN3b5_0CmF_O9ZXRO0Iaw2AeKeq0Mw", server2: "https://videa.hu/player?v=eqXm70YWk6K0neUy", server3: "https://liiivideo.com/embed-xr3en3k457hg.html?q=h" },
+      { name: "One Piece Movie 15: Film Red", year: 2022, image: "ph/15.jpg", server1: "https://mega.nz/embed/GF4V2BBQ#Nllv3LVL5WzzWLaOgE7lGEt14ttwQMexiueKXhfUFK0", server2: "https://videa.hu/player?v=6PkJuzDl2oT6X5eT", server3: "https://liiivideo.com/embed-m1kvdz2zex4r.html?q=h" },
     ];
 
     (function () {
@@ -271,8 +272,8 @@
 
       const linkOf = (i, server) => (movies[i]['server' + server] || '').trim();
       const activeServer = () => {
-        const other = preferred === 1 ? 2 : 1;
-        return !linkOf(current, preferred) && linkOf(current, other) ? other : preferred;
+        if (linkOf(current, preferred)) return preferred;
+        return [1, 2, 3].find((n) => linkOf(current, n)) || preferred;
       };
 
       function render() {
